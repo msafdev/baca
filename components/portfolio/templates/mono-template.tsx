@@ -1,4 +1,4 @@
-import { PiArrowUpRightBold } from "react-icons/pi";
+import { PiArrowUpRightBold, PiRssDuotone } from "react-icons/pi";
 import { TbWorld } from "react-icons/tb";
 
 import type { ReactNode } from "react";
@@ -6,6 +6,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
 
 import { Menu } from "@/components/menu";
 
@@ -24,10 +25,8 @@ type SectionProps = {
 };
 
 const Section = ({ title, children }: SectionProps) => (
-  <section className="space-y-4">
-    <p className="text-muted-foreground font-mono text-xs tracking-[0.35em] uppercase">
-      {title}
-    </p>
+  <section className="text-muted-foreground space-y-3 text-sm">
+    <h2 className="font-medium">{title}</h2>
     {children}
   </section>
 );
@@ -58,39 +57,55 @@ export function MonoTemplate({
   const websiteUrl = normalizeExternalUrl(portfolio.profile.website?.url);
 
   return (
-    <main className="bg-background text-foreground min-h-svh w-full font-light">
+    <main className="template-mono-font bg-background text-foreground min-h-svh w-full font-light">
       <div className="mx-auto flex w-full max-w-xl flex-col gap-12 px-6 py-12 md:px-8 md:py-16">
         {menuSessionState && <Menu sessionState={menuSessionState} />}
 
         <header className="flex flex-col gap-4">
-          <div className="flex flex-col gap-2">
-            <Avatar className="rounded-none size-10">
-              <AvatarImage src={profileAvatarSrc} alt={profileAvatarAlt} className="object-cover"/>
+          <div className="flex flex-col gap-4">
+            <Avatar className="size-10 rounded-none">
+              <AvatarImage
+                src={profileAvatarSrc}
+                alt={profileAvatarAlt}
+                className="object-cover"
+              />
               <AvatarFallback>{profileInitials}</AvatarFallback>
             </Avatar>
 
-            <h1 className="text-lg font-medium">
-              {portfolio.profile.name.toLowerCase()}
-            </h1>
-            <p className="text-muted-foreground font-mono text-sm">
-              {portfolio.profile.title}
-              {profileLocation ? ` · ${profileLocation}` : ""}
-            </p>
+            <div className="space-y-0.5">
+              <h1 className="text-base font-medium">
+                {portfolio.profile.name}
+              </h1>
+              <p className="text-foreground/50 text-sm">
+                {portfolio.profile.title}
+              </p>
+              {profileLocation && (
+                <p className="text-foreground/50 text-sm">{profileLocation}</p>
+              )}
+            </div>
           </div>
           {websiteUrl && portfolio.profile.website?.label ? (
-            <Link
-              href={websiteUrl}
-              className="text-muted-foreground hover:text-foreground font-mono text-xs tracking-[0.4em] uppercase transition"
-              target="_blank"
-              rel="noopener noreferrer"
+            <Button
+              asChild
+              variant="secondary"
+              size="sm"
+              className="text-foreground/50 hover:text-foreground flex w-fit items-center gap-2 text-sm transition"
             >
-              {portfolio.profile.website.label}
-            </Link>
+              <Link href={websiteUrl} target="_blank" rel="noopener noreferrer">
+                <PiRssDuotone size={12} />
+                <span className="leading-0">
+                  {portfolio.profile.website.label}
+                </span>
+              </Link>
+            </Button>
           ) : null}
           {hasSummary ? (
-            <p className="text-muted-foreground text-base leading-relaxed">
-              {summary}
-            </p>
+            <Section title="About">
+              <div className="grid grid-cols-[32px_1fr]">
+                <span className="mt-0.5 text-[11px] font-medium">└</span>
+                <p className="text-foreground text-pretty">{summary}</p>
+              </div>
+            </Section>
           ) : null}
           {hasContact ? (
             <div className="flex flex-col gap-1 text-sm">
@@ -132,15 +147,15 @@ export function MonoTemplate({
                 <li key={`${entry.company}-${entry.role}-${entry.range.from}`}>
                   <div className="flex flex-wrap items-baseline gap-2">
                     <span className="font-semibold">{entry.role}</span>
-                    <span className="text-muted-foreground">
+                    <span className="text-foreground/50">
                       · {entry.company}
                     </span>
-                    <span className="text-muted-foreground font-mono text-[11px] tracking-[0.2em] uppercase">
+                    <span className="text-foreground/50 font-mono text-[11px] tracking-[0.2em] uppercase">
                       {formatDateRange(entry.range)}
                     </span>
                   </div>
                   {entry.location ? (
-                    <p className="text-muted-foreground text-xs">
+                    <p className="text-foreground/50 text-xs">
                       {entry.location}
                     </p>
                   ) : null}
@@ -169,11 +184,11 @@ export function MonoTemplate({
                   <div className="flex flex-wrap items-baseline gap-2">
                     <span className="font-semibold">{project.title}</span>
                     {project.subtitle ? (
-                      <span className="text-muted-foreground">
+                      <span className="text-foreground/50">
                         {project.subtitle}
                       </span>
                     ) : null}
-                    <span className="text-muted-foreground font-mono text-[11px] tracking-[0.2em] uppercase">
+                    <span className="text-foreground/50 font-mono text-[11px] tracking-[0.2em] uppercase">
                       {project.year}
                     </span>
                   </div>
@@ -202,11 +217,11 @@ export function MonoTemplate({
                   <div className="flex flex-wrap items-baseline gap-2">
                     <span className="font-semibold">{entry.title}</span>
                     {entry.subtitle ? (
-                      <span className="text-muted-foreground">
+                      <span className="text-foreground/50">
                         {entry.subtitle}
                       </span>
                     ) : null}
-                    <span className="text-muted-foreground font-mono text-[11px] tracking-[0.2em] uppercase">
+                    <span className="text-foreground/50 font-mono text-[11px] tracking-[0.2em] uppercase">
                       {entry.year}
                     </span>
                   </div>
@@ -235,11 +250,11 @@ export function MonoTemplate({
                   <div className="flex flex-wrap items-baseline gap-2">
                     <span className="font-semibold">{entry.title}</span>
                     {entry.location ? (
-                      <span className="text-muted-foreground">
+                      <span className="text-foreground/50">
                         {entry.location}
                       </span>
                     ) : null}
-                    <span className="text-muted-foreground font-mono text-[11px] tracking-[0.2em] uppercase">
+                    <span className="text-foreground/50 font-mono text-[11px] tracking-[0.2em] uppercase">
                       {entry.date}
                     </span>
                   </div>

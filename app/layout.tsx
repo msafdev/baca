@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Besley, Geist_Mono, Golos_Text, Host_Grotesk } from "next/font/google";
+import { Besley, Geist_Mono, Golos_Text, Hanken_Grotesk } from "next/font/google";
 
 import { Toaster } from "@/components/ui/sonner";
 
@@ -16,7 +16,7 @@ import {
 
 import "./globals.css";
 
-const golosText = Host_Grotesk({
+const golosText = Golos_Text({
   variable: "--font-sans",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
@@ -33,6 +33,13 @@ const besley = Besley({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+});
+
+const hankenGrotesk = Hanken_Grotesk({
+  variable: "--font-alt-sans",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -78,7 +85,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${golosText.variable} ${geistMono.variable} ${besley.variable} font-sans antialiased`}
+        className={`${golosText.variable} ${geistMono.variable} ${besley.variable} ${hankenGrotesk.variable} font-sans antialiased`}
       >
         <QueryProvider>{children}</QueryProvider>
         <Toaster richColors position="top-right" />

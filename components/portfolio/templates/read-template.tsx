@@ -66,7 +66,7 @@ export function ReadTemplate({
   const websiteUrl = normalizeExternalUrl(portfolio.profile.website?.url);
 
   return (
-    <main className="bg-background text-foreground min-h-svh w-full text-sm">
+    <main className="template-read-font bg-background text-foreground min-h-svh w-full text-sm">
       <div className="mx-auto flex w-full max-w-2xl flex-col px-6 py-12 md:px-8 md:py-16">
         {menuSessionState && <Menu sessionState={menuSessionState} />}
 
