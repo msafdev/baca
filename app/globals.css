@@ -6,7 +6,7 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  
+
   --font-sans: var(--font-sans);
   --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-besley);
@@ -126,15 +126,25 @@
 
   .template-read-font {
     --font-mono: var(--font-geist-mono);
-    font-family: var(--font-sans), system-ui, -apple-system, BlinkMacSystemFont,
-      "Segoe UI", sans-serif;
+    font-family:
+      var(--font-sans),
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      sans-serif;
   }
 
   .template-mono-font {
     --font-sans: var(--font-alt-sans);
     --font-mono: var(--font-geist-mono);
-    font-family: var(--font-alt-sans), system-ui, -apple-system,
-      BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-family:
+      var(--font-alt-sans),
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      sans-serif;
   }
 }
 
@@ -148,4 +158,12 @@
   [data-radix-popper-content-wrapper] {
     z-index: 9999 !important;
   }
+}
+
+@utility no-scrollbar {
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }

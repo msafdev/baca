@@ -17,7 +17,7 @@ const TEMPLATE_COMPONENTS: Record<
   PortfolioTemplateComponent
 > = {
   read: ReadTemplate,
-  bento: MonoTemplate,
+  mono: MonoTemplate,
 };
 
 const isTemplateId = (value: unknown): value is PortfolioTemplateId => {

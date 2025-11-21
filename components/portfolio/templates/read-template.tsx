@@ -7,7 +7,7 @@ import Link from "next/link";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
-import { Menu } from "@/components/menu";
+import { ReadMenu } from "@/components/menu";
 
 import { formatYear } from "@/lib/date";
 
@@ -68,7 +68,7 @@ export function ReadTemplate({
   return (
     <main className="template-read-font bg-background text-foreground min-h-svh w-full text-sm">
       <div className="mx-auto flex w-full max-w-2xl flex-col px-6 py-12 md:px-8 md:py-16">
-        {menuSessionState && <Menu sessionState={menuSessionState} />}
+        {menuSessionState && <ReadMenu sessionState={menuSessionState} />}
 
         <div className="mt-10 flex flex-col gap-12">
           <header className="flex flex-col gap-4 md:flex-row md:items-start md:gap-8">
@@ -160,6 +160,7 @@ export function ReadTemplate({
                             </p>
                           )}
                         </div>
+
                         {Array.isArray(role.images) &&
                           role.images.length > 0 && (
                             <div className="flex flex-wrap gap-4">

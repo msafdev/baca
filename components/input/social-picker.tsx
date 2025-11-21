@@ -99,8 +99,8 @@ export const SOCIAL_OPTIONS: SocialOption[] = [
     urlPlaceholder: "dribbble.com/username",
   },
   {
-    value: "GitHub",
-    label: "GitHub",
+    value: "Github",
+    label: "Github",
     icon: PiGithubLogoBold,
     valuePlaceholder: "username",
     urlPrefix: "https://",

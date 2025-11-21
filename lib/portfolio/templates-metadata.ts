@@ -14,8 +14,8 @@ export const PORTFOLIO_TEMPLATE_METADATA: Record<
     label: "Read",
     description: "Clean timeline layout for structured multi-section profiles.",
   },
-  bento: {
-    label: "Bento",
+  mono: {
+    label: "Mono",
     description: "Card-driven grid layout with a strong visual hierarchy.",
   },
 };

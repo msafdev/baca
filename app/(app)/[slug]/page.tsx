@@ -159,7 +159,6 @@ export default async function Page({ params }: PortfolioPageProps) {
   const Template = resolvePortfolioTemplateComponent(
     resolved.portfolio.settings.template,
   );
-
   return (
     <Template
       portfolio={resolved.portfolio}
