@@ -1,4 +1,4 @@
-import { BentoTemplate } from "@/components/portfolio/templates/bento-template";
+import { MonoTemplate } from "@/components/portfolio/templates/mono-template";
 import { ReadTemplate } from "@/components/portfolio/templates/read-template";
 
 import {
@@ -17,7 +17,7 @@ const TEMPLATE_COMPONENTS: Record<
   PortfolioTemplateComponent
 > = {
   read: ReadTemplate,
-  bento: BentoTemplate,
+  bento: MonoTemplate,
 };
 
 const isTemplateId = (value: unknown): value is PortfolioTemplateId => {

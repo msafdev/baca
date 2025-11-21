@@ -4,7 +4,7 @@ import type {
   ContactEntry,
   EducationEntry,
   ExternalLink,
-  ReadCV,
+  Portfolio,
   SideProjectEntry,
   SpeakingEntry,
   WorkEntry,
@@ -60,24 +60,24 @@ const mapReadCv = (
   account: Pick<AccountRow, "id" | "full_name" | "avatar_url">,
   sectionMap: SectionMap,
   setting: SettingRow | null,
-): ReadCV => {
-  const profileData = (sectionMap.profile as Partial<ReadCV["profile"]>) ?? {};
-  const workData = (sectionMap.work as { work?: ReadCV["work"] }) ?? {};
+): Portfolio => {
+  const profileData = (sectionMap.profile as Partial<Portfolio["profile"]>) ?? {};
+  const workData = (sectionMap.work as { work?: Portfolio["work"] }) ?? {};
   const writingData =
-    (sectionMap.writing as { writing?: ReadCV["writing"] }) ?? {};
+    (sectionMap.writing as { writing?: Portfolio["writing"] }) ?? {};
   const speakingData =
-    (sectionMap.speaking as { speaking?: ReadCV["speaking"] }) ?? {};
+    (sectionMap.speaking as { speaking?: Portfolio["speaking"] }) ?? {};
   const projectsData =
-    (sectionMap.projects as { projects?: ReadCV["sideProjects"] }) ?? {};
+    (sectionMap.projects as { projects?: Portfolio["sideProjects"] }) ?? {};
   const educationData =
-    (sectionMap.education as { education?: ReadCV["education"] }) ?? {};
+    (sectionMap.education as { education?: Portfolio["education"] }) ?? {};
   const contactData =
-    (sectionMap.contact as { contact?: ReadCV["contact"] }) ?? {};
+    (sectionMap.contact as { contact?: Portfolio["contact"] }) ?? {};
   const settingsData =
-    (sectionMap.settings as Partial<ReadCV["settings"]>) ?? {};
+    (sectionMap.settings as Partial<Portfolio["settings"]>) ?? {};
 
   const avatarData = profileData.avatar as
-    | ReadCV["profile"]["avatar"]
+    | Portfolio["profile"]["avatar"]
     | { src?: string | null; alt?: string | null; storagePath?: string | null }
     | undefined;
 
@@ -193,9 +193,9 @@ const mapReadCv = (
     settings: {
       domain: rawDomain ? rawDomain.toLowerCase() : "",
       billingStatus:
-        (rawBillingStatus as ReadCV["settings"]["billingStatus"]) ?? "trial",
+        (rawBillingStatus as Portfolio["settings"]["billingStatus"]) ?? "trial",
       billingType:
-        (rawBillingType as ReadCV["settings"]["billingType"]) ?? "free",
+        (rawBillingType as Portfolio["settings"]["billingType"]) ?? "free",
       template,
       isPublic,
     },
@@ -264,7 +264,7 @@ type FetchPortfolioOptions = {
 export const fetchPortfolioByAccountId = async (
   accountId: string,
   options?: FetchPortfolioOptions,
-): Promise<ReadCV | null> => {
+): Promise<Portfolio | null> => {
   const requirePublic = options?.requirePublic ?? true;
   const supabase = createSupabaseServerClient();
 
@@ -295,7 +295,7 @@ export const fetchPortfolioByAccountId = async (
 
 export const fetchPortfolioByDomain = async (
   domain: string,
-): Promise<ReadCV | null> => {
+): Promise<Portfolio | null> => {
   const normalized = domain.trim().toLowerCase();
 
   if (!normalized) {

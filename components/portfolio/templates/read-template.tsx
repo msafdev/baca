@@ -10,50 +10,47 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Menu } from "@/components/menu";
 
 import { formatYear } from "@/lib/date";
-import { selectAvatarSource } from "@/lib/utils";
-import { COUNTRIES } from "@/types/country";
 
 import type { PortfolioTemplateProps } from "../types";
+import {
+  formatDateRange,
+  getProfileBasics,
+  normalizeContactEntries,
+  normalizeExternalUrl,
+} from "./helpers";
 
 const TIMELINE_GRID_CLASSES = "grid gap-4 md:grid-cols-[124px_auto]";
 const TIMELINE_LABEL_CLASSES =
   "text-muted-foreground font-mono text-xs row-start-2 md:row-start-1 md:mt-0.5";
 
-const formatRange = (range: { from: string; to?: string }) => {
-  return range.to
-    ? `${formatYear(range.from)} - ${formatYear(range.to)}`
-    : `${formatYear(range.from)} - Present`;
+type SectionProps = {
+  title: string;
+  children: ReactNode;
+  className?: string;
 };
+
+const Section = ({ title, children, className }: SectionProps) => (
+  <section className={className ? `w-full ${className}` : "w-full"}>
+    <header className="mb-4">
+      <h2 className="text-foreground text-sm font-medium">{title}</h2>
+    </header>
+    {children}
+  </section>
+);
 
 export function ReadTemplate({
   portfolio,
   menuSessionState,
 }: PortfolioTemplateProps) {
-  const profileCountry =
-    COUNTRIES.find((country) => country.value === portfolio.profile.location) ??
-    null;
-  const profileLocationLabel = profileCountry?.label ?? null;
-  const profileLocation =
-    profileLocationLabel ?? portfolio.profile.location ?? null;
-  const profileAvatar = selectAvatarSource(portfolio.profile.avatar);
-  const profileAvatarSrc =
-    profileAvatar?.src && profileAvatar.src.trim().length > 0
-      ? profileAvatar.src
-      : undefined;
-  const profileAvatarAlt =
-    profileAvatar?.alt && profileAvatar.alt.trim().length > 0
-      ? profileAvatar.alt
-      : portfolio.profile.name;
+  const {
+    location: profileLocation,
+    avatarSrc: profileAvatarSrc,
+    avatarAlt: profileAvatarAlt,
+    initials: profileInitials,
+    summary: profileSummary,
+  } = getProfileBasics(portfolio.profile);
 
-  const profileInitials =
-    portfolio.profile.name
-      .split(/\s+/)
-      .filter(Boolean)
-      .map((part) => part[0]?.toUpperCase() ?? "")
-      .join("")
-      .slice(0, 2) || "??";
-
-  const hasProfileSummary = Boolean(portfolio.profile.about?.trim());
+  const hasProfileSummary = profileSummary.length > 0;
   const hasWork = Array.isArray(portfolio.work) && portfolio.work.length > 0;
   const hasWriting =
     Array.isArray(portfolio.writing) && portfolio.writing.length > 0;
@@ -63,23 +60,10 @@ export function ReadTemplate({
     Array.isArray(portfolio.sideProjects) && portfolio.sideProjects.length > 0;
   const hasEducation =
     Array.isArray(portfolio.education) && portfolio.education.length > 0;
-  const hasContact =
-    Array.isArray(portfolio.contact) && portfolio.contact.length > 0;
 
-  type SectionProps = {
-    title: string;
-    children: ReactNode;
-    className?: string;
-  };
-
-  const Section = ({ title, children, className }: SectionProps) => (
-    <section className={className ? `w-full ${className}` : "w-full"}>
-      <header className="mb-4">
-        <h2 className="text-foreground text-sm font-medium">{title}</h2>
-      </header>
-      {children}
-    </section>
-  );
+  const contactEntries = normalizeContactEntries(portfolio.contact);
+  const hasContact = contactEntries.length > 0;
+  const websiteUrl = normalizeExternalUrl(portfolio.profile.website?.url);
 
   return (
     <main className="bg-background text-foreground min-h-svh w-full text-sm">
@@ -89,7 +73,11 @@ export function ReadTemplate({
         <div className="mt-10 flex flex-col gap-12">
           <header className="flex flex-col gap-4 md:flex-row md:items-start md:gap-8">
             <Avatar className="border-border size-16 border">
-              <AvatarImage src={profileAvatarSrc} alt={profileAvatarAlt} />
+              <AvatarImage
+                src={profileAvatarSrc}
+                alt={profileAvatarAlt}
+                className="object-cover"
+              />
               <AvatarFallback>{profileInitials}</AvatarFallback>
             </Avatar>
             <div className="flex flex-col gap-3">
@@ -104,33 +92,32 @@ export function ReadTemplate({
                     )}
                     {profileLocation && (
                       <span className="inline-flex items-center gap-1">
-                        <span aria-hidden="true">•</span>
+                        <span aria-hidden="true">-</span>
                         <span>{profileLocation}</span>
                       </span>
                     )}
                   </p>
                 )}
               </div>
-              {portfolio.profile.website?.label &&
-                portfolio.profile.website?.url && (
-                  <Link
-                    href={`https://${portfolio.profile.website.url}`}
-                    className="bg-muted hover:bg-muted/60 inline-flex w-fit items-center rounded-full px-3 py-1"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <span className="text-muted-foreground text-xs leading-relaxed">
-                      {portfolio.profile.website.label}
-                    </span>
-                  </Link>
-                )}
+              {portfolio.profile.website?.label && websiteUrl && (
+                <Link
+                  href={websiteUrl}
+                  className="bg-muted hover:bg-muted/60 inline-flex w-fit items-center rounded-full px-3 py-1"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span className="text-muted-foreground text-xs leading-relaxed">
+                    {portfolio.profile.website.label}
+                  </span>
+                </Link>
+              )}
             </div>
           </header>
 
           {hasProfileSummary && (
             <Section title="About">
               <p className="text-muted-foreground leading-relaxed">
-                {portfolio.profile.about}
+                {profileSummary}
               </p>
             </Section>
           )}
@@ -142,7 +129,7 @@ export function ReadTemplate({
                   <li key={`${role.company}-${role.role}-${role.range.from}`}>
                     <article className={TIMELINE_GRID_CLASSES}>
                       <span className={TIMELINE_LABEL_CLASSES}>
-                        {formatRange(role.range)}
+                        {formatDateRange(role.range)}
                       </span>
                       <div className="flex flex-col gap-3">
                         <div className="flex flex-col gap-1">
@@ -419,7 +406,7 @@ export function ReadTemplate({
                   <li key={`${school.school}-${school.degree}`}>
                     <article className={TIMELINE_GRID_CLASSES}>
                       <span className={TIMELINE_LABEL_CLASSES}>
-                        {formatRange(school.range)}
+                        {formatDateRange(school.range)}
                       </span>
                       <div className="flex flex-col gap-3">
                         <div className="flex flex-col gap-1">
@@ -450,30 +437,33 @@ export function ReadTemplate({
           {hasContact && (
             <Section title="Contact">
               <dl className="space-y-3">
-                {portfolio.contact.map((item) => (
-                  <div
-                    key={`${item.label}-${item.value}`}
-                    className="grid gap-2 md:grid-cols-[124px_auto]"
-                  >
-                    <dt className="text-muted-foreground text-xs leading-relaxed">
-                      {item.label}
-                    </dt>
-                    <dd className="text-foreground text-sm">
-                      {item.url ? (
-                        <Link
-                          href={item.url}
-                          className="transition-colors hover:underline"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          {item.value}
-                        </Link>
-                      ) : (
-                        item.value
-                      )}
-                    </dd>
-                  </div>
-                ))}
+                {contactEntries.map((item) => {
+                  const href = normalizeExternalUrl(item.url);
+                  return (
+                    <div
+                      key={`${item.label}-${item.value}`}
+                      className="grid gap-2 md:grid-cols-[124px_auto]"
+                    >
+                      <dt className="text-muted-foreground text-xs leading-relaxed">
+                        {item.label}
+                      </dt>
+                      <dd className="text-foreground text-sm">
+                        {href ? (
+                          <Link
+                            href={href}
+                            className="transition-colors hover:underline"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            {item.value}
+                          </Link>
+                        ) : (
+                          item.value
+                        )}
+                      </dd>
+                    </div>
+                  );
+                })}
               </dl>
             </Section>
           )}

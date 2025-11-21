@@ -2,10 +2,10 @@ import { JSX } from "react";
 
 import type { MenuSessionState } from "@/components/menu";
 
-import type { ReadCV } from "@/types/cv";
+import type { Portfolio } from "@/types/cv";
 
 export type PortfolioTemplateProps = {
-  portfolio: ReadCV;
+  portfolio: Portfolio;
   menuSessionState: MenuSessionState;
 };
 

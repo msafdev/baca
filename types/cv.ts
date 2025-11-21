@@ -84,7 +84,7 @@ export type Settings = {
   isPublic: boolean;
 };
 
-export type ReadCV = {
+export type Portfolio = {
   id: string;
   profile: Profile;
   work: WorkEntry[];

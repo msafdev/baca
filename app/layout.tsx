@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Besley, Geist_Mono, Golos_Text } from "next/font/google";
+import { Besley, Geist_Mono, Golos_Text, Host_Grotesk } from "next/font/google";
 
 import { Toaster } from "@/components/ui/sonner";
 
@@ -16,7 +16,7 @@ import {
 
 import "./globals.css";
 
-const golosText = Golos_Text({
+const golosText = Host_Grotesk({
   variable: "--font-sans",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],

@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 import type { DashboardState } from "@/lib/config";
-import type { ReadCV } from "@/types/cv";
+import type { Portfolio } from "@/types/cv";
 import {
   DEFAULT_PORTFOLIO_TEMPLATE_ID,
   PORTFOLIO_TEMPLATE_IDS,
@@ -204,7 +204,7 @@ export type SectionFormValuesMap = {
   settings: SettingsFormValues;
 };
 
-function normalizeAvatarSource(avatar: ReadCV["profile"]["avatar"]): {
+function normalizeAvatarSource(avatar: Portfolio["profile"]["avatar"]): {
   src: string;
   alt: string;
   storagePath: string;
@@ -222,7 +222,7 @@ function normalizeAvatarSource(avatar: ReadCV["profile"]["avatar"]): {
 }
 
 function mapImages(
-  images: ReadCV["work"][number]["images"] | undefined,
+  images: Portfolio["work"][number]["images"] | undefined,
 ): ImageFormValues[] {
   return (
     images?.map((image) => ({
@@ -240,7 +240,7 @@ function toYearString(value: number | undefined | null): string {
   return value !== undefined && value !== null ? String(value) : "";
 }
 
-export function createProfileInitialValues(data: ReadCV): ProfileFormValues {
+export function createProfileInitialValues(data: Portfolio): ProfileFormValues {
   const avatar = normalizeAvatarSource(data.profile.avatar);
   return {
     name: data.profile.name ?? "",
@@ -255,7 +255,7 @@ export function createProfileInitialValues(data: ReadCV): ProfileFormValues {
   };
 }
 
-export function createWorkInitialValues(data: ReadCV): WorkFormValues {
+export function createWorkInitialValues(data: Portfolio): WorkFormValues {
   return {
     work:
       data.work?.map((entry) => ({
@@ -272,7 +272,7 @@ export function createWorkInitialValues(data: ReadCV): WorkFormValues {
   };
 }
 
-export function createWritingInitialValues(data: ReadCV): WritingFormValues {
+export function createWritingInitialValues(data: Portfolio): WritingFormValues {
   return {
     writing:
       data.writing?.map((entry) => ({
@@ -285,7 +285,7 @@ export function createWritingInitialValues(data: ReadCV): WritingFormValues {
   };
 }
 
-export function createSpeakingInitialValues(data: ReadCV): SpeakingFormValues {
+export function createSpeakingInitialValues(data: Portfolio): SpeakingFormValues {
   return {
     speaking:
       data.speaking?.map((entry) => ({
@@ -300,7 +300,7 @@ export function createSpeakingInitialValues(data: ReadCV): SpeakingFormValues {
 }
 
 export function createSideProjectsInitialValues(
-  data: ReadCV,
+  data: Portfolio,
 ): SideProjectsFormValues {
   return {
     projects:
@@ -315,7 +315,7 @@ export function createSideProjectsInitialValues(
 }
 
 export function createEducationInitialValues(
-  data: ReadCV,
+  data: Portfolio,
 ): EducationFormValues {
   return {
     education:
@@ -331,7 +331,7 @@ export function createEducationInitialValues(
   };
 }
 
-export function createContactInitialValues(data: ReadCV): ContactFormValues {
+export function createContactInitialValues(data: Portfolio): ContactFormValues {
   return {
     contact:
       data.contact?.map((entry) => ({
@@ -354,7 +354,7 @@ const sanitizeDomainValue = (value?: string | null): string => {
   return sanitized;
 };
 
-export function createSettingsInitialValues(data: ReadCV): SettingsFormValues {
+export function createSettingsInitialValues(data: Portfolio): SettingsFormValues {
   const existingDomain = sanitizeDomainValue(data.settings?.domain);
   const derivedDomain =
     existingDomain ||
@@ -371,7 +371,7 @@ export function createSettingsInitialValues(data: ReadCV): SettingsFormValues {
   };
 }
 
-export function createSectionInitialValues(data: ReadCV): SectionFormValuesMap {
+export function createSectionInitialValues(data: Portfolio): SectionFormValuesMap {
   return {
     profile: createProfileInitialValues(data),
     work: createWorkInitialValues(data),
@@ -384,7 +384,7 @@ export function createSectionInitialValues(data: ReadCV): SectionFormValuesMap {
   };
 }
 
-const EMPTY_READ_CV: ReadCV = {
+const EMPTY_READ_CV: Portfolio = {
   id: "",
   profile: {
     name: "",
