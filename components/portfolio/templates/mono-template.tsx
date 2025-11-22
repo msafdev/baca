@@ -106,7 +106,7 @@ export function MonoTemplate({
           )}
         </header>
 
-        <div className="space-y-6">
+        <div className="space-y-4">
           {hasSummary && (
             <Section title="About">
               <div className="grid grid-cols-[32px_1fr]">
@@ -127,14 +127,14 @@ export function MonoTemplate({
                   <Link
                     key={key}
                     href={href}
-                    className="text-foreground/60 hover:text-foreground grid cursor-pointer grid-cols-[32px_1fr] text-xs transition"
+                    className="text-foreground/60 hover:text-foreground grid w-fit cursor-pointer grid-cols-[32px_1fr] text-xs transition"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
                     <span className="font-heading mr-2 uppercase italic">
                       {formatIntToRoman(index + 1)}.
                     </span>
-                    <p className="text-foreground font-medium">{label}</p>
+                    <p className="text-foreground link font-medium">{label}</p>
                   </Link>
                 ) : (
                   <span
@@ -181,18 +181,15 @@ export function MonoTemplate({
                     <div className="relative col-span-full">
                       <div className="no-scrollbar flex flex-nowrap gap-2 overflow-x-auto pr-6 pl-[52px]">
                         {entry.images.map((image, index) => (
-                          <div
+                          <Image
+                            src={image.src}
                             key={`${index}-${image.src}`}
-                            className="bg-muted relative aspect-video min-w-40 overflow-hidden rounded"
-                          >
-                            <Image
-                              src={image.src}
-                              alt={image.alt || `${entry.company} ${index + 1}`}
-                              fill
-                              sizes="320px"
-                              className="object-cover"
-                            />
-                          </div>
+                            alt={image.alt || `${entry.company}-${index + 1}`}
+                            width={192}
+                            height={80}
+                            sizes="192px"
+                            className="max-h-20 w-auto rounded object-cover"
+                          />
                         ))}
                       </div>
 
@@ -239,18 +236,15 @@ export function MonoTemplate({
                     <div className="relative col-span-full">
                       <div className="no-scrollbar flex flex-nowrap gap-2 overflow-x-auto pr-6 pl-[52px]">
                         {project.images.map((image, index) => (
-                          <div
+                          <Image
+                            src={image.src}
                             key={`${index}-${image.src}`}
-                            className="bg-muted relative aspect-video min-w-40 overflow-hidden rounded"
-                          >
-                            <Image
-                              src={image.src}
-                              alt={image.alt || `${project.title} ${index + 1}`}
-                              fill
-                              sizes="320px"
-                              className="object-cover"
-                            />
-                          </div>
+                            alt={image.alt || `${project.title}-${index + 1}`}
+                            width={192}
+                            height={80}
+                            sizes="192px"
+                            className="max-h-20 w-auto rounded object-cover"
+                          />
                         ))}
                       </div>
 
@@ -281,7 +275,7 @@ export function MonoTemplate({
                       <h3 className="text-foreground text-xs font-medium text-nowrap">
                         {entry.school}
                       </h3>
-                      <span className="text-sm font-medium">▸</span>
+                      <span className="text-[9px] font-medium">@</span>
                       <p className="text-foreground/50 text-xs">
                         {entry.range.to
                           ? formatYear(entry.range.to)
@@ -332,18 +326,15 @@ export function MonoTemplate({
                     <div className="relative col-span-full">
                       <div className="no-scrollbar flex flex-nowrap gap-2 overflow-x-auto pr-6 pl-[52px]">
                         {entry.images.map((image, index) => (
-                          <div
+                          <Image
+                            src={image.src}
                             key={`${index}-${image.src}`}
-                            className="bg-muted relative aspect-[4/3] min-w-32 overflow-hidden rounded"
-                          >
-                            <Image
-                              src={image.src}
-                              alt={image.alt || `${entry.title} ${index + 1}`}
-                              fill
-                              sizes="320px"
-                              className="object-cover"
-                            />
-                          </div>
+                            alt={image.alt || `${entry.title}-${index + 1}`}
+                            width={192}
+                            height={80}
+                            sizes="192px"
+                            className="max-h-20 w-auto rounded object-cover"
+                          />
                         ))}
                       </div>
 
@@ -389,18 +380,15 @@ export function MonoTemplate({
                     <div className="relative col-span-full">
                       <div className="no-scrollbar flex flex-nowrap gap-2 overflow-x-auto pr-6 pl-[52px]">
                         {entry.images.map((image, index) => (
-                          <div
+                          <Image
+                            src={image.src}
                             key={`${index}-${image.src}`}
-                            className="bg-muted relative aspect-[4/3] min-w-32 overflow-hidden rounded"
-                          >
-                            <Image
-                              src={image.src}
-                              alt={image.alt || `${entry.title} ${index + 1}`}
-                              fill
-                              sizes="320px"
-                              className="object-cover"
-                            />
-                          </div>
+                            alt={image.alt || `${entry.title}-${index + 1}`}
+                            width={192}
+                            height={80}
+                            sizes="192px"
+                            className="max-h-20 w-auto rounded object-cover"
+                          />
                         ))}
                       </div>
 

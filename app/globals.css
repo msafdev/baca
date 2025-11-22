@@ -152,6 +152,19 @@
   .header {
     @apply text-foreground border-y-2 border-dashed py-4 text-base font-semibold;
   }
+
+  .link {
+    @apply relative inline-block cursor-pointer;
+  }
+
+  .link::after {
+    content: "";
+    @apply absolute bottom-0 left-0 h-0.5 w-full border-b border-dashed border-transparent transition-all duration-200;
+  }
+
+  .link:hover::after {
+    @apply border-foreground;
+  }
 }
 
 @layer utilities {
