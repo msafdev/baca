@@ -116,7 +116,7 @@ export default async function Page({ params }: DashboardStatePageProps) {
       : `${userData.profile.name} avatar`;
 
   return (
-    <div className="mx-auto flex h-full w-full max-w-4xl flex-col justify-center px-6 py-10">
+    <div className="mx-auto flex min-h-full w-full max-w-xl flex-col px-4 py-8 sm:px-6 lg:max-w-2xl">
       <header className="mb-6 flex items-center gap-4">
         <div className="relative size-16 shrink-0 overflow-hidden rounded-full border">
           <Image
@@ -137,6 +137,7 @@ export default async function Page({ params }: DashboardStatePageProps) {
           ) : null}
         </div>
       </header>
+
       <SectionForm
         stateKey={section.key}
         userId={userData.id}

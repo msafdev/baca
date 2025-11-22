@@ -10,18 +10,20 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { ReadMenu } from "@/components/menu";
 
 import { formatYear } from "@/lib/date";
+import { cn } from "@/lib/utils";
 
 import type { PortfolioTemplateProps } from "../types";
 import {
   formatDateRange,
   getProfileBasics,
+  hasPortfolioEntries,
   normalizeContactEntries,
   normalizeExternalUrl,
 } from "./helpers";
 
-const TIMELINE_GRID_CLASSES = "grid gap-4 md:grid-cols-[124px_auto]";
+const TIMELINE_GRID_CLASSES = "grid gap-y-2.5 md:grid-cols-[96px_auto]";
 const TIMELINE_LABEL_CLASSES =
-  "text-muted-foreground font-mono text-xs row-start-2 md:row-start-1 md:mt-0.5";
+  "text-muted-foreground font-mono text-[10px] row-start-2 md:row-start-1 md:mt-px not-md:px-6";
 
 type SectionProps = {
   title: string;
@@ -30,9 +32,9 @@ type SectionProps = {
 };
 
 const Section = ({ title, children, className }: SectionProps) => (
-  <section className={className ? `w-full ${className}` : "w-full"}>
-    <header className="mb-4">
-      <h2 className="text-foreground text-sm font-medium">{title}</h2>
+  <section className={cn("w-full", className)}>
+    <header className="mb-4 not-md:px-6">
+      <h2 className="text-foreground text-xs font-medium">{title}</h2>
     </header>
     {children}
   </section>
@@ -51,28 +53,24 @@ export function ReadTemplate({
   } = getProfileBasics(portfolio.profile);
 
   const hasProfileSummary = profileSummary.length > 0;
-  const hasWork = Array.isArray(portfolio.work) && portfolio.work.length > 0;
-  const hasWriting =
-    Array.isArray(portfolio.writing) && portfolio.writing.length > 0;
-  const hasSpeaking =
-    Array.isArray(portfolio.speaking) && portfolio.speaking.length > 0;
-  const hasProjects =
-    Array.isArray(portfolio.sideProjects) && portfolio.sideProjects.length > 0;
-  const hasEducation =
-    Array.isArray(portfolio.education) && portfolio.education.length > 0;
+  const hasWork = hasPortfolioEntries(portfolio.work);
+  const hasWriting = hasPortfolioEntries(portfolio.writing);
+  const hasSpeaking = hasPortfolioEntries(portfolio.speaking);
+  const hasProjects = hasPortfolioEntries(portfolio.sideProjects);
+  const hasEducation = hasPortfolioEntries(portfolio.education);
 
   const contactEntries = normalizeContactEntries(portfolio.contact);
   const hasContact = contactEntries.length > 0;
   const websiteUrl = normalizeExternalUrl(portfolio.profile.website?.url);
 
   return (
-    <main className="template-read-font bg-background text-foreground min-h-svh w-full text-sm">
-      <div className="mx-auto flex w-full max-w-2xl flex-col px-6 py-12 md:px-8 md:py-16">
+    <main className="template-read-font bg-background text-foreground min-h-svh w-full text-[13px] sm:text-sm">
+      <div className="mx-auto flex w-full max-w-lg flex-col py-10 md:px-8 md:py-16">
         {menuSessionState && <ReadMenu sessionState={menuSessionState} />}
 
-        <div className="mt-10 flex flex-col gap-12">
-          <header className="flex flex-col gap-4 md:flex-row md:items-start md:gap-8">
-            <Avatar className="border-border size-16 border">
+        <div className="mt-8 flex flex-col gap-10">
+          <header className="flex flex-col gap-4 not-md:px-6 md:flex-row md:items-start md:gap-8">
+            <Avatar className="border-border size-14 border">
               <AvatarImage
                 src={profileAvatarSrc}
                 alt={profileAvatarAlt}
@@ -80,19 +78,19 @@ export function ReadTemplate({
               />
               <AvatarFallback>{profileInitials}</AvatarFallback>
             </Avatar>
-            <div className="flex flex-col gap-3">
+            <div className="space-y-3">
               <div>
-                <h1 className="mb-1 text-xl font-medium">
+                <h1 className="mb-0.5 text-lg font-medium">
                   {portfolio.profile.name}
                 </h1>
                 {(portfolio.profile.title || profileLocation) && (
-                  <p className="text-muted-foreground flex flex-wrap items-center gap-x-1 gap-y-1 text-sm">
+                  <p className="text-muted-foreground flex flex-wrap items-center gap-x-1 gap-y-1 text-[12px] sm:text-sm">
                     {portfolio.profile.title && (
                       <span>{portfolio.profile.title}</span>
                     )}
                     {profileLocation && (
                       <span className="inline-flex items-center gap-1">
-                        <span aria-hidden="true">-</span>
+                        <span aria-hidden="true">📍</span>
                         <span>{profileLocation}</span>
                       </span>
                     )}
@@ -102,7 +100,7 @@ export function ReadTemplate({
               {portfolio.profile.website?.label && websiteUrl && (
                 <Link
                   href={websiteUrl}
-                  className="bg-muted hover:bg-muted/60 inline-flex w-fit items-center rounded-full px-3 py-1"
+                  className="bg-muted hover:bg-muted/60 inline-flex w-fit items-center rounded-full px-3 py-1 text-xs"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -116,7 +114,7 @@ export function ReadTemplate({
 
           {hasProfileSummary && (
             <Section title="About">
-              <p className="text-muted-foreground leading-relaxed">
+              <p className="text-muted-foreground not-md:px-6">
                 {profileSummary}
               </p>
             </Section>
@@ -124,66 +122,70 @@ export function ReadTemplate({
 
           {hasWork && (
             <Section title="Work Experience">
-              <ul className="list-none space-y-6 pl-0">
+              <ul className="list-none space-y-4">
                 {portfolio.work.map((role) => (
                   <li key={`${role.company}-${role.role}-${role.range.from}`}>
                     <article className={TIMELINE_GRID_CLASSES}>
                       <span className={TIMELINE_LABEL_CLASSES}>
                         {formatDateRange(role.range)}
                       </span>
-                      <div className="flex flex-col gap-3">
-                        <div className="flex flex-col gap-1">
-                          <div className="flex items-center gap-2">
-                            {role.url ? (
-                              <Link
-                                href={role.url}
-                                className="flex items-center gap-2"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                              >
-                                <h3 className="text-sm leading-tight font-medium">
-                                  {role.role} at {role.company}
-                                </h3>
-                                <span className="bg-muted text-muted-foreground rounded p-0.5">
-                                  <TbLink size={10} />
-                                </span>
-                              </Link>
-                            ) : (
-                              <h3 className="text-sm leading-tight font-medium">
-                                {role.role} at {role.company}
+
+                      <div className="space-y-0.5 not-md:px-6">
+                        <div className="flex items-center gap-2">
+                          {role.url ? (
+                            <Link
+                              href={role.url}
+                              className="flex items-center gap-2"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              <h3 className="text-[13px] leading-tight font-medium">
+                                {role.role}
                               </h3>
-                            )}
-                          </div>
-                          {role.location && (
-                            <p className="text-muted-foreground text-xs leading-relaxed">
-                              {role.location}
-                            </p>
+                              <span className="bg-muted text-muted-foreground rounded p-0.5">
+                                <TbLink size={10} />
+                              </span>
+                            </Link>
+                          ) : (
+                            <h3 className="text-[13px] leading-tight font-medium">
+                              {role.role} at {role.company}
+                            </h3>
                           )}
                         </div>
-
-                        {Array.isArray(role.images) &&
-                          role.images.length > 0 && (
-                            <div className="flex flex-wrap gap-4">
-                              {role.images.map((image, index) => (
-                                <div
-                                  key={`${index}-${image.src}`}
-                                  className="bg-muted relative aspect-video w-full max-w-48 overflow-hidden rounded"
-                                >
-                                  <Image
-                                    src={image.src}
-                                    alt={
-                                      image.alt ||
-                                      `${role.company} ${index + 1}`
-                                    }
-                                    fill
-                                    sizes="192px"
-                                    className="object-cover"
-                                  />
-                                </div>
-                              ))}
-                            </div>
-                          )}
+                        <div className="flex items-center gap-1">
+                          <span className="text-muted-foreground text-[9px] leading-0">
+                            @
+                          </span>
+                          <p className="text-muted-foreground text-xs leading-relaxed">
+                            {role.company}
+                          </p>
+                        </div>
+                        <p className="text-muted-foreground text-xs leading-relaxed">
+                          {role.location}
+                        </p>
                       </div>
+
+                      {hasPortfolioEntries(role.images) && (
+                        <div className="relative col-span-full not-md:px-6">
+                          <div className="no-scrollbar flex flex-nowrap gap-2 overflow-x-auto pr-5 md:pl-[96px]">
+                            {role.images.map((image, index) => (
+                              <Image
+                                key={`${index}-${image.src}`}
+                                src={image.src}
+                                alt={
+                                  image.alt || `${role.company} ${index + 1}`
+                                }
+                                width={196}
+                                height={96}
+                                sizes="196px"
+                                className="max-h-24 w-auto rounded object-cover"
+                              />
+                            ))}
+                          </div>
+                          <div className="from-background pointer-events-none absolute inset-y-0 right-0 w-6 bg-gradient-to-l to-transparent md:w-12" />
+                          <div className="from-background pointer-events-none absolute inset-y-0 left-0 w-6 bg-gradient-to-r to-transparent md:w-[96px]" />
+                        </div>
+                      )}
                     </article>
                   </li>
                 ))}
@@ -193,65 +195,65 @@ export function ReadTemplate({
 
           {hasWriting && (
             <Section title="Writing">
-              <ul className="list-none space-y-6 pl-0">
+              <ul className="list-none space-y-4">
                 {portfolio.writing.map((piece) => (
                   <li key={`${piece.title}-${piece.year}`}>
                     <article className={TIMELINE_GRID_CLASSES}>
                       <span className={TIMELINE_LABEL_CLASSES}>
                         {piece.year}
                       </span>
-                      <div className="flex flex-col gap-3">
-                        <div className="flex flex-col gap-1">
-                          <div className="flex items-center gap-2">
-                            {piece.url ? (
-                              <Link
-                                href={piece.url}
-                                className="flex items-center gap-2"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                              >
-                                <h3 className="text-sm leading-tight font-medium">
-                                  {piece.title}
-                                </h3>
-                                <span className="bg-muted text-muted-foreground rounded p-0.5">
-                                  <TbLink size={10} />
-                                </span>
-                              </Link>
-                            ) : (
-                              <h3 className="text-sm leading-tight font-medium">
+
+                      <div className="space-y-0.5 not-md:px-6">
+                        <div className="flex items-center gap-2">
+                          {piece.url ? (
+                            <Link
+                              href={piece.url}
+                              className="flex items-center gap-2"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              <h3 className="text-[13px] leading-tight font-medium">
                                 {piece.title}
                               </h3>
-                            )}
-                          </div>
-                          {piece.subtitle && (
-                            <p className="text-muted-foreground text-xs leading-relaxed">
-                              {piece.subtitle}
-                            </p>
+                              <span className="bg-muted text-muted-foreground rounded p-0.5">
+                                <TbLink size={10} />
+                              </span>
+                            </Link>
+                          ) : (
+                            <h3 className="text-[13px] leading-tight font-medium">
+                              {piece.title}
+                            </h3>
                           )}
                         </div>
-                        {Array.isArray(piece.images) &&
-                          piece.images.length > 0 && (
-                            <div className="flex flex-wrap gap-4">
-                              {piece.images.map((image, index) => (
-                                <div
-                                  key={`${index}-${image.src}`}
-                                  className="bg-muted relative aspect-video w-full max-w-48 overflow-hidden rounded"
-                                >
-                                  <Image
-                                    src={image.src}
-                                    alt={
-                                      image.alt ||
-                                      `${piece.title} image ${index + 1}`
-                                    }
-                                    fill
-                                    sizes="192px"
-                                    className="object-cover"
-                                  />
-                                </div>
-                              ))}
-                            </div>
-                          )}
+                        {piece.subtitle && (
+                          <p className="text-muted-foreground text-xs leading-relaxed">
+                            {piece.subtitle}
+                          </p>
+                        )}
                       </div>
+
+                      {hasPortfolioEntries(piece.images) && (
+                        <div className="relative col-span-full not-md:px-6">
+                          <div className="no-scrollbar flex flex-nowrap gap-2 overflow-x-auto pr-5 md:pl-[96px]">
+                            {piece.images.map((image, index) => (
+                              <Image
+                                key={`${index}-${image.src}`}
+                                src={image.src}
+                                alt={
+                                  image.alt ||
+                                  `${piece.title} image ${index + 1}`
+                                }
+                                width={196}
+                                height={96}
+                                sizes="196px"
+                                className="max-h-24 w-auto rounded object-cover"
+                              />
+                            ))}
+                          </div>
+                          <div className="from-background pointer-events-none absolute inset-y-0 right-0 w-6 bg-gradient-to-l to-transparent md:w-12" />
+                          <div className="from-background pointer-events-none absolute inset-y-0 left-0 w-6 bg-gradient-to-r to-transparent md:w-[96px]" />
+                        </div>
+                      )}
                     </article>
                   </li>
                 ))}
@@ -261,70 +263,70 @@ export function ReadTemplate({
 
           {hasSpeaking && (
             <Section title="Speaking">
-              <ul className="list-none space-y-6 pl-0">
+              <ul className="list-none space-y-4">
                 {portfolio.speaking.map((talk) => (
                   <li key={`${talk.title}-${talk.date}`}>
                     <article className={TIMELINE_GRID_CLASSES}>
                       <span className={TIMELINE_LABEL_CLASSES}>
                         {formatYear(talk.date)}
                       </span>
-                      <div className="flex flex-col gap-3">
-                        <div className="flex flex-col gap-1">
-                          <div className="flex items-center gap-2">
-                            {talk.url ? (
-                              <Link
-                                href={talk.url}
-                                className="flex items-center gap-2"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                              >
-                                <h3 className="text-sm leading-tight font-medium">
-                                  {talk.title}
-                                </h3>
-                                <span className="bg-muted text-muted-foreground rounded p-0.5">
-                                  <TbLink size={10} />
-                                </span>
-                              </Link>
-                            ) : (
-                              <h3 className="text-sm leading-tight font-medium">
+
+                      <div className="space-y-0.5 not-md:px-6">
+                        <div className="flex items-center gap-2">
+                          {talk.url ? (
+                            <Link
+                              href={talk.url}
+                              className="flex items-center gap-2"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              <h3 className="text-[13px] leading-tight font-medium">
                                 {talk.title}
                               </h3>
-                            )}
-                          </div>
-                          {talk.subtitle && (
-                            <p className="text-muted-foreground text-xs leading-relaxed">
-                              {talk.subtitle}
-                            </p>
-                          )}
-                          {talk.location && (
-                            <p className="text-muted-foreground text-xs leading-relaxed">
-                              {talk.location}
-                            </p>
+                              <span className="bg-muted text-muted-foreground rounded p-0.5">
+                                <TbLink size={10} />
+                              </span>
+                            </Link>
+                          ) : (
+                            <h3 className="text-[13px] leading-tight font-medium">
+                              {talk.title}
+                            </h3>
                           )}
                         </div>
-                        {Array.isArray(talk.images) &&
-                          talk.images.length > 0 && (
-                            <div className="flex flex-wrap gap-4">
-                              {talk.images.map((image, index) => (
-                                <div
-                                  key={`${index}-${image.src}`}
-                                  className="bg-muted relative aspect-video w-full max-w-48 overflow-hidden rounded"
-                                >
-                                  <Image
-                                    src={image.src}
-                                    alt={
-                                      image.alt ||
-                                      `${talk.title} image ${index + 1}`
-                                    }
-                                    fill
-                                    sizes="192px"
-                                    className="object-cover"
-                                  />
-                                </div>
-                              ))}
-                            </div>
-                          )}
+                        {talk.subtitle && (
+                          <p className="text-muted-foreground text-xs leading-relaxed">
+                            {talk.subtitle}
+                          </p>
+                        )}
+                        {talk.location && (
+                          <p className="text-muted-foreground text-xs leading-relaxed">
+                            {talk.location}
+                          </p>
+                        )}
                       </div>
+
+                      {hasPortfolioEntries(talk.images) && (
+                        <div className="relative col-span-full not-md:px-6">
+                          <div className="no-scrollbar flex flex-nowrap gap-2 overflow-x-auto pr-5 md:pl-[96px]">
+                            {talk.images.map((image, index) => (
+                              <Image
+                                key={`${index}-${image.src}`}
+                                src={image.src}
+                                alt={
+                                  image.alt ||
+                                  `${talk.title} image ${index + 1}`
+                                }
+                                width={196}
+                                height={96}
+                                sizes="196px"
+                                className="max-h-24 w-auto rounded object-cover"
+                              />
+                            ))}
+                          </div>
+                          <div className="from-background pointer-events-none absolute inset-y-0 right-0 w-6 bg-gradient-to-l to-transparent md:w-12" />
+                          <div className="from-background pointer-events-none absolute inset-y-0 left-0 w-6 bg-gradient-to-r to-transparent md:w-[96px]" />
+                        </div>
+                      )}
                     </article>
                   </li>
                 ))}
@@ -334,65 +336,65 @@ export function ReadTemplate({
 
           {hasProjects && (
             <Section title="Side Projects">
-              <ul className="list-none space-y-6 pl-0">
+              <ul className="list-none space-y-4">
                 {portfolio.sideProjects.map((project) => (
                   <li key={`${project.title}-${project.year}`}>
                     <article className={TIMELINE_GRID_CLASSES}>
                       <span className={TIMELINE_LABEL_CLASSES}>
                         {project.year}
                       </span>
-                      <div className="flex flex-col gap-3">
-                        <div className="flex flex-col gap-1">
-                          <div className="flex items-center gap-2">
-                            {project.url ? (
-                              <Link
-                                href={project.url}
-                                className="flex items-center gap-2"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                              >
-                                <h3 className="text-sm leading-tight font-medium">
-                                  {project.title}
-                                </h3>
-                                <span className="bg-muted text-muted-foreground rounded p-0.5">
-                                  <TbLink size={10} />
-                                </span>
-                              </Link>
-                            ) : (
-                              <h3 className="text-sm leading-tight font-medium">
+
+                      <div className="space-y-0.5 not-md:px-6">
+                        <div className="flex items-center gap-2">
+                          {project.url ? (
+                            <Link
+                              href={project.url}
+                              className="flex items-center gap-2"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              <h3 className="text-[13px] leading-tight font-medium">
                                 {project.title}
                               </h3>
-                            )}
-                          </div>
-                          {project.subtitle && (
-                            <p className="text-muted-foreground text-xs leading-relaxed">
-                              {project.subtitle}
-                            </p>
+                              <span className="bg-muted text-muted-foreground rounded p-0.5">
+                                <TbLink size={10} />
+                              </span>
+                            </Link>
+                          ) : (
+                            <h3 className="text-[13px] leading-tight font-medium">
+                              {project.title}
+                            </h3>
                           )}
                         </div>
-                        {Array.isArray(project.images) &&
-                          project.images.length > 0 && (
-                            <div className="flex flex-wrap gap-4">
-                              {project.images.map((image, index) => (
-                                <div
-                                  key={`${index}-${image.src}`}
-                                  className="bg-muted relative aspect-video w-full max-w-48 overflow-hidden rounded"
-                                >
-                                  <Image
-                                    src={image.src}
-                                    alt={
-                                      image.alt ||
-                                      `${project.title} image ${index + 1}`
-                                    }
-                                    fill
-                                    sizes="192px"
-                                    className="object-cover"
-                                  />
-                                </div>
-                              ))}
-                            </div>
-                          )}
+                        {project.subtitle && (
+                          <p className="text-muted-foreground text-xs leading-relaxed">
+                            {project.subtitle}
+                          </p>
+                        )}
                       </div>
+
+                      {hasPortfolioEntries(project.images) && (
+                        <div className="relative col-span-full not-md:px-6">
+                          <div className="no-scrollbar flex flex-nowrap gap-2 overflow-x-auto pr-5 md:pl-[96px]">
+                            {project.images.map((image, index) => (
+                              <Image
+                                key={`${index}-${image.src}`}
+                                src={image.src}
+                                alt={
+                                  image.alt ||
+                                  `${project.title} image ${index + 1}`
+                                }
+                                width={196}
+                                height={96}
+                                sizes="196px"
+                                className="max-h-24 w-auto rounded object-cover"
+                              />
+                            ))}
+                          </div>
+                          <div className="from-background pointer-events-none absolute inset-y-0 right-0 w-6 bg-gradient-to-l to-transparent md:w-12" />
+                          <div className="from-background pointer-events-none absolute inset-y-0 left-0 w-6 bg-gradient-to-r to-transparent md:w-[96px]" />
+                        </div>
+                      )}
                     </article>
                   </li>
                 ))}
@@ -402,31 +404,24 @@ export function ReadTemplate({
 
           {hasEducation && (
             <Section title="Education">
-              <ul className="list-none space-y-6 pl-0">
+              <ul className="list-none space-y-4">
                 {portfolio.education.map((school) => (
                   <li key={`${school.school}-${school.degree}`}>
                     <article className={TIMELINE_GRID_CLASSES}>
                       <span className={TIMELINE_LABEL_CLASSES}>
                         {formatDateRange(school.range)}
                       </span>
-                      <div className="flex flex-col gap-3">
-                        <div className="flex flex-col gap-1">
-                          <h3 className="text-sm leading-tight font-medium">
-                            {school.degree}
-                          </h3>
-                        </div>
-                        <div className="flex flex-col gap-1">
-                          {school.school && (
-                            <p className="text-muted-foreground text-xs leading-relaxed">
-                              {school.school}
-                            </p>
-                          )}
-                          {school.location && (
-                            <p className="text-muted-foreground text-xs leading-relaxed">
-                              {school.location}
-                            </p>
-                          )}
-                        </div>
+
+                      <div className="space-y-0.5 not-md:px-6">
+                        <h3 className="text-[13px] leading-tight font-medium">
+                          {school.degree}
+                        </h3>
+                        <p className="text-muted-foreground text-xs leading-relaxed">
+                          {school.school}
+                        </p>
+                        <p className="text-muted-foreground text-xs leading-relaxed">
+                          {school.location}
+                        </p>
                       </div>
                     </article>
                   </li>
@@ -437,18 +432,18 @@ export function ReadTemplate({
 
           {hasContact && (
             <Section title="Contact">
-              <dl className="space-y-3">
+              <dl className="space-y-2">
                 {contactEntries.map((item) => {
                   const href = normalizeExternalUrl(item.url);
                   return (
                     <div
                       key={`${item.label}-${item.value}`}
-                      className="grid gap-2 md:grid-cols-[124px_auto]"
+                      className="grid gap-y-1 md:grid-cols-[96px_auto]"
                     >
                       <dt className="text-muted-foreground text-xs leading-relaxed">
                         {item.label}
                       </dt>
-                      <dd className="text-foreground text-sm">
+                      <dd className="text-foreground text-[13px] sm:text-sm">
                         {href ? (
                           <Link
                             href={href}

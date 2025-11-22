@@ -31,7 +31,7 @@ export function renderProfileSection(formik: ProfileFormik): ReactNode {
           formik={formik}
           label="Title"
           name="title"
-          className="col-span-full md:col-span-2"
+          className="col-span-full md:col-span-3"
         />
         <TextField
           formik={formik}
@@ -52,6 +52,7 @@ export function renderProfileSection(formik: ProfileFormik): ReactNode {
           label="URL"
           name="website.url"
           placeholder="example.com"
+          className="col-span-full md:col-span-4"
           as="url"
         />
       </section>

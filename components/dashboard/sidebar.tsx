@@ -44,7 +44,7 @@ export function Sidebar({ navItems }: SidebarProps) {
   );
 
   return (
-    <aside className="sticky top-0 hidden max-h-svh items-center md:flex">
+    <aside className="sticky top-0 hidden max-h-svh items-center border-r-2 border-dashed md:flex w-xs">
       <nav className="flex flex-1 flex-col gap-4 overflow-y-auto px-6 py-4">
         {groupedSections.map(({ segment, label, items }) => (
           <div key={segment}>

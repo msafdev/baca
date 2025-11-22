@@ -153,42 +153,41 @@ function WorkEntry({ entryIndex, formik, removeEntry }: WorkEntryProps) {
             label="Company Website"
             name={`work.${entryIndex}.url`}
             placeholder="company.com"
+            className="col-span-full md:col-span-4"
             as="url"
           />
           <section className="w-full space-y-6">
             <h3 className="header">Timeline</h3>
-            <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-              <TextField
-                formik={formik}
-                label="Start"
-                name={`work.${entryIndex}.range.from`}
-                placeholder="From"
-                as="date"
-                className="w-[210px] lg:col-span-5"
+            <TextField
+              formik={formik}
+              label="Start"
+              name={`work.${entryIndex}.range.from`}
+              placeholder="From"
+              as="date"
+              className="md:w-[210px] md:col-span-5"
+            />
+            <TextField
+              formik={formik}
+              label="End"
+              name={endFieldPath}
+              placeholder="Present"
+              as="date"
+              disabled={isPresent}
+              className="md:w-[210px] md:col-span-5"
+            />
+            <div className="flex items-center gap-2 lg:col-span-4">
+              <Checkbox
+                id={presentCheckboxId}
+                checked={isPresent}
+                onCheckedChange={handlePresentToggle}
+                aria-label="Mark role as ongoing"
               />
-              <TextField
-                formik={formik}
-                label="End"
-                name={endFieldPath}
-                placeholder="Present"
-                as="date"
-                disabled={isPresent}
-                className="w-[210px] lg:col-span-5"
-              />
-              <div className="flex items-center gap-2 lg:col-span-4">
-                <Checkbox
-                  id={presentCheckboxId}
-                  checked={isPresent}
-                  onCheckedChange={handlePresentToggle}
-                  aria-label="Mark role as ongoing"
-                />
-                <Label
-                  htmlFor={presentCheckboxId}
-                  className="text-sm font-medium"
-                >
-                  Present
-                </Label>
-              </div>
+              <Label
+                htmlFor={presentCheckboxId}
+                className="text-sm font-medium"
+              >
+                Present
+              </Label>
             </div>
           </section>
           <ImagesField

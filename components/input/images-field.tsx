@@ -2,7 +2,7 @@
 
 import { FieldArray, type FormikProps } from "formik";
 
-import { PiPlusBold, PiXBold } from "react-icons/pi";
+import { PiArrowClockwiseBold, PiPlusBold, PiXBold } from "react-icons/pi";
 
 import { useRef, useState } from "react";
 
@@ -42,6 +42,7 @@ export function ImagesField<FormValues>({
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [uploadError, setUploadError] = useState<string | null>(null);
   const [isUploading, setIsUploading] = useState(false);
+  const [removingIndex, setRemovingIndex] = useState<number | null>(null);
   const { userId, stateKey } = useSectionFormContext();
   const limit = typeof maxItems === "number" ? maxItems : null;
 
@@ -157,6 +158,8 @@ export function ImagesField<FormValues>({
           const image = images[imageIndex];
           let deletionFailed = false;
 
+          setRemovingIndex(imageIndex);
+
           if (image?.storagePath) {
             try {
               await deleteImages([image.storagePath]);
@@ -173,6 +176,10 @@ export function ImagesField<FormValues>({
           if (!deletionFailed) {
             setUploadError(null);
           }
+
+          setRemovingIndex((current) =>
+            current === imageIndex ? null : current,
+          );
         };
 
         return (
@@ -205,8 +212,17 @@ export function ImagesField<FormValues>({
                   disabled={hasReachedLimit || isUploading}
                   className="disabled:opacity-50"
                 >
-                  <PiPlusBold />
+                  {isUploading ? (
+                    <PiArrowClockwiseBold className="animate-spin" />
+                  ) : (
+                    <PiPlusBold />
+                  )}
                 </Button>
+                {(isUploading || removingIndex !== null) && (
+                  <span className="text-muted-foreground text-xs">
+                    {isUploading ? "Uploading…" : "Removing…"}
+                  </span>
+                )}
               </div>
             </div>
             {uploadError ? (
@@ -243,11 +259,16 @@ export function ImagesField<FormValues>({
                       type="button"
                       size="icon"
                       className="border-background absolute -top-2 -right-2 size-6 shrink-0 rounded-full border-[2.5px] p-0"
+                      disabled={removingIndex === imageIndex}
                       onClick={() => {
                         void handleRemoveImage(imageIndex);
                       }}
                     >
-                      <PiXBold className="size-3.5 text-white" />
+                      {removingIndex === imageIndex ? (
+                        <PiArrowClockwiseBold className="size-3.5 text-white animate-spin" />
+                      ) : (
+                        <PiXBold className="size-3.5 text-white" />
+                      )}
                     </Button>
                   </div>
                 ))}

@@ -17,6 +17,7 @@ import type { PortfolioTemplateProps } from "../types";
 import {
   formatIntToRoman,
   getProfileBasics,
+  hasPortfolioEntries,
   normalizeContactEntries,
   normalizeExternalUrl,
 } from "./helpers";
@@ -48,15 +49,11 @@ export function MonoTemplate({
   const contactEntries = normalizeContactEntries(portfolio.contact);
   const hasContact = contactEntries.length > 0;
   const hasSummary = summary.length > 0;
-  const hasWork = Array.isArray(portfolio.work) && portfolio.work.length > 0;
-  const hasWriting =
-    Array.isArray(portfolio.writing) && portfolio.writing.length > 0;
-  const hasSpeaking =
-    Array.isArray(portfolio.speaking) && portfolio.speaking.length > 0;
-  const hasProjects =
-    Array.isArray(portfolio.sideProjects) && portfolio.sideProjects.length > 0;
-  const hasEducation =
-    Array.isArray(portfolio.education) && portfolio.education.length > 0;
+  const hasWork = hasPortfolioEntries(portfolio.work);
+  const hasWriting = hasPortfolioEntries(portfolio.writing);
+  const hasSpeaking = hasPortfolioEntries(portfolio.speaking);
+  const hasProjects = hasPortfolioEntries(portfolio.sideProjects);
+  const hasEducation = hasPortfolioEntries(portfolio.education);
 
   const websiteUrl = normalizeExternalUrl(portfolio.profile.website?.url);
 
@@ -134,7 +131,9 @@ export function MonoTemplate({
                     <span className="font-heading mr-2 uppercase italic">
                       {formatIntToRoman(index + 1)}.
                     </span>
-                    <p className="text-foreground link font-medium">{label}</p>
+                    <p className="text-foreground mono-link font-medium">
+                      {label}
+                    </p>
                   </Link>
                 ) : (
                   <span
@@ -151,11 +150,17 @@ export function MonoTemplate({
 
         {hasWork && (
           <Section title="Experience">
-            <ul className="space-y-4">
+            <div className="space-y-4">
               {portfolio.work.map((entry) => (
-                <li
+                <Link
                   key={`${entry.company}-${entry.role}-${entry.range.from}`}
-                  className="grid grid-cols-[52px_1fr]"
+                  href={entry.url ? entry.url : "#"}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={cn(
+                    "grid grid-cols-[52px_1fr]",
+                    entry.url && "group",
+                  )}
                 >
                   <span className="text-foreground/50 text-xs">
                     {formatYear(entry.range.from)}
@@ -163,7 +168,7 @@ export function MonoTemplate({
 
                   <div className="flex w-full flex-col overflow-x-hidden">
                     <div className="mb-1 flex items-center gap-3">
-                      <h3 className="text-foreground border-foreground border-b border-dashed text-xs font-medium underline-offset-1">
+                      <h3 className="text-foreground mono-link group-hover:after:border-foreground text-xs font-medium">
                         {entry.company}
                       </h3>
                       <span className="mt-0.5 text-[9px] font-medium">└</span>
@@ -177,7 +182,7 @@ export function MonoTemplate({
                     </p>
                   </div>
 
-                  {Array.isArray(entry.images) && entry.images.length > 0 ? (
+                  {hasPortfolioEntries(entry.images) ? (
                     <div className="relative col-span-full">
                       <div className="no-scrollbar flex flex-nowrap gap-2 overflow-x-auto pr-6 pl-[52px]">
                         {entry.images.map((image, index) => (
@@ -197,49 +202,54 @@ export function MonoTemplate({
                       <div className="from-background pointer-events-none absolute inset-y-0 left-0 w-[52px] bg-gradient-to-r to-transparent" />
                     </div>
                   ) : null}
-                </li>
+                </Link>
               ))}
-            </ul>
+            </div>
           </Section>
         )}
 
         {hasProjects && (
           <Section title="Projects">
-            <ul className="space-y-4">
-              {portfolio.sideProjects.map((project) => (
-                <li
-                  key={`${project.title}-${project.year}`}
-                  className="grid grid-cols-[52px_1fr]"
+            <div className="space-y-4">
+              {portfolio.sideProjects.map((entry) => (
+                <Link
+                  key={`${entry.title}-${entry.year}`}
+                  href={entry.url ? entry.url : "#"}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={cn(
+                    "grid grid-cols-[52px_1fr]",
+                    entry.url && "group",
+                  )}
                 >
                   <span className="text-foreground/50 text-xs">
-                    {formatYear(project.year.toString())}
+                    {formatYear(entry.year.toString())}
                   </span>
 
                   <div className="flex w-full flex-col overflow-x-hidden">
                     <h3
                       className={cn(
-                        "text-foreground text-xs font-medium",
-                        project.subtitle ? "mb-1" : "mb-3",
+                        "text-foreground mono-link group-hover:after:border-foreground w-fit text-xs font-medium",
+                        entry.subtitle ? "mb-1" : "mb-3",
                       )}
                     >
-                      {project.title}
+                      {entry.title}
                     </h3>
-                    {project.subtitle && (
+                    {entry.subtitle && (
                       <p className="text-foreground/50 mb-3 text-xs">
-                        {project.subtitle}
+                        {entry.subtitle}
                       </p>
                     )}
                   </div>
 
-                  {Array.isArray(project.images) &&
-                  project.images.length > 0 ? (
+                  {hasPortfolioEntries(entry.images) ? (
                     <div className="relative col-span-full">
                       <div className="no-scrollbar flex flex-nowrap gap-2 overflow-x-auto pr-6 pl-[52px]">
-                        {project.images.map((image, index) => (
+                        {entry.images.map((image, index) => (
                           <Image
                             src={image.src}
                             key={`${index}-${image.src}`}
-                            alt={image.alt || `${project.title}-${index + 1}`}
+                            alt={image.alt || `${entry.title}-${index + 1}`}
                             width={192}
                             height={80}
                             sizes="192px"
@@ -252,17 +262,17 @@ export function MonoTemplate({
                       <div className="from-background pointer-events-none absolute inset-y-0 left-0 w-[52px] bg-gradient-to-r to-transparent" />
                     </div>
                   ) : null}
-                </li>
+                </Link>
               ))}
-            </ul>
+            </div>
           </Section>
         )}
 
         {hasEducation && (
           <Section title="Education">
-            <ul className="space-y-4">
+            <div className="space-y-4">
               {portfolio.education.map((entry, index) => (
-                <li
+                <div
                   key={`${entry.school}-${entry.range.from}-${entry.range.to}`}
                   className="grid grid-cols-[52px_1fr]"
                 >
@@ -288,19 +298,25 @@ export function MonoTemplate({
                       </p>
                     )}
                   </div>
-                </li>
+                </div>
               ))}
-            </ul>
+            </div>
           </Section>
         )}
 
         {hasWriting && (
           <Section title="Writing">
-            <ul className="space-y-4">
+            <div className="space-y-4">
               {portfolio.writing.map((entry) => (
-                <li
+                <Link
                   key={`${entry.title}-${entry.year}`}
-                  className="grid grid-cols-[52px_1fr]"
+                  href={entry.url ? entry.url : "#"}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={cn(
+                    "grid grid-cols-[52px_1fr]",
+                    entry.url && "group",
+                  )}
                 >
                   <span className="text-foreground/50 text-xs">
                     {formatYear(entry.year.toString())}
@@ -309,7 +325,7 @@ export function MonoTemplate({
                   <div className="flex w-full flex-col overflow-x-hidden">
                     <h3
                       className={cn(
-                        "text-foreground text-xs font-medium",
+                        "text-foreground mono-link group-hover:after:border-foreground text-xs font-medium",
                         entry.subtitle ? "mb-1" : "mb-3",
                       )}
                     >
@@ -322,7 +338,7 @@ export function MonoTemplate({
                     )}
                   </div>
 
-                  {Array.isArray(entry.images) && entry.images.length > 0 ? (
+                  {hasPortfolioEntries(entry.images) ? (
                     <div className="relative col-span-full">
                       <div className="no-scrollbar flex flex-nowrap gap-2 overflow-x-auto pr-6 pl-[52px]">
                         {entry.images.map((image, index) => (
@@ -342,19 +358,25 @@ export function MonoTemplate({
                       <div className="from-background pointer-events-none absolute inset-y-0 left-0 w-[52px] bg-gradient-to-r to-transparent" />
                     </div>
                   ) : null}
-                </li>
+                </Link>
               ))}
-            </ul>
+            </div>
           </Section>
         )}
 
         {hasSpeaking && (
           <Section title="Speaking">
-            <ul className="space-y-4">
+            <div className="space-y-4">
               {portfolio.speaking.map((entry) => (
-                <li
+                <Link
                   key={`${entry.title}-${entry.date}`}
-                  className="grid grid-cols-[52px_1fr]"
+                  href={entry.url ? entry.url : "#"}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={cn(
+                    "grid grid-cols-[52px_1fr]",
+                    entry.url && "group",
+                  )}
                 >
                   <span className="text-foreground/50 text-xs">
                     {formatYear(entry.date.toString())}
@@ -363,7 +385,7 @@ export function MonoTemplate({
                   <div className="flex w-full flex-col overflow-x-hidden">
                     <h3
                       className={cn(
-                        "text-foreground text-xs font-medium",
+                        "text-foreground mono-link group-hover:after:border-foreground text-xs font-medium",
                         entry.subtitle ? "mb-1" : "mb-3",
                       )}
                     >
@@ -376,7 +398,7 @@ export function MonoTemplate({
                     )}
                   </div>
 
-                  {Array.isArray(entry.images) && entry.images.length > 0 ? (
+                  {hasPortfolioEntries(entry.images) ? (
                     <div className="relative col-span-full">
                       <div className="no-scrollbar flex flex-nowrap gap-2 overflow-x-auto pr-6 pl-[52px]">
                         {entry.images.map((image, index) => (
@@ -396,9 +418,9 @@ export function MonoTemplate({
                       <div className="from-background pointer-events-none absolute inset-y-0 left-0 w-[52px] bg-gradient-to-r to-transparent" />
                     </div>
                   ) : null}
-                </li>
+                </Link>
               ))}
-            </ul>
+            </div>
           </Section>
         )}
       </div>

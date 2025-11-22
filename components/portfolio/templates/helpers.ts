@@ -5,7 +5,7 @@ import type { ContactEntry, DateRange, Portfolio } from "@/types/cv";
 
 export const formatDateRange = (
   range: DateRange,
-  presentLabel = "Present",
+  presentLabel = "Now",
 ): string => {
   if (!range.from) return "";
 
@@ -93,3 +93,7 @@ export const formatIntToRoman = (num: number): string => {
 
   return result;
 };
+
+export const hasPortfolioEntries = <T>(
+  entries?: T[] | null,
+): entries is T[] => Array.isArray(entries) && entries.length > 0;
