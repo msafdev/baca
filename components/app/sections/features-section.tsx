@@ -60,7 +60,7 @@ const features = [
 
 export function FeaturesSection() {
   return (
-    <section className="w-full max-w-xl space-y-8 text-center">
+    <section className="w-full max-w-lg space-y-8 text-center">
       <div className="space-y-3">
         <h2 className="font-heading text-left text-lg font-semibold sm:text-xl">
           Why choose Linked?

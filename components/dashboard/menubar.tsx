@@ -71,7 +71,7 @@ export function Menubar({ items }: MenubarProps) {
 
   return (
     <>
-      <div className="fixed top-5 right-5 z-[1000] flex flex-col items-end gap-3 md:hidden">
+      <div className="fixed top-5 right-5 z-1000 flex flex-col items-end gap-3 md:hidden">
         <button
           type="button"
           onClick={() => setIsOpen((prev) => !prev)}
@@ -100,7 +100,7 @@ export function Menubar({ items }: MenubarProps) {
       <AnimatePresence>
         {isOpen ? (
           <motion.div
-            className="bg-background/80 fixed inset-0 z-[950] flex items-center justify-center"
+            className="bg-background/80 fixed inset-0 z-950 flex items-center justify-center"
             initial={{ opacity: 0, backdropFilter: "blur(0px)" }}
             animate={{ opacity: 1, backdropFilter: "blur(8px)" }}
             exit={{ opacity: 0, backdropFilter: "blur(0px)" }}

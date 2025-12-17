@@ -1,4 +1,4 @@
-import {  PiRssDuotone } from "react-icons/pi";
+import { PiRssDuotone } from "react-icons/pi";
 
 import type { ReactNode } from "react";
 
@@ -73,7 +73,7 @@ export function MonoTemplate({
               <AvatarFallback>{profileInitials}</AvatarFallback>
             </Avatar>
 
-            <div className="space-y-0.5">
+            <div className="flex flex-col gap-0.5">
               <h1 className="text-base font-medium">
                 {portfolio.profile.name}
               </h1>
@@ -124,11 +124,11 @@ export function MonoTemplate({
                   <Link
                     key={key}
                     href={href}
-                    className="text-foreground/60 hover:text-foreground grid w-fit cursor-pointer grid-cols-[32px_1fr] text-xs transition"
+                    className="text-foreground/60 hover:text-foreground grid w-fit cursor-pointer grid-cols-[32px_1fr] text-sm transition"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <span className="font-heading mr-2 uppercase italic">
+                    <span className="font-heading mr-2 uppercase italic text-xs mt-[1.5px]">
                       {formatIntToRoman(index + 1)}.
                     </span>
                     <p className="text-foreground mono-link font-medium">
@@ -162,7 +162,7 @@ export function MonoTemplate({
                     entry.url && "group",
                   )}
                 >
-                  <span className="text-foreground/50 mt-0.5 text-xs">
+                  <span className="text-foreground/50 mt-1 text-sm">
                     {formatYear(entry.range.from)}
                   </span>
 
@@ -174,12 +174,12 @@ export function MonoTemplate({
                       <span className="mt-0.5 text-[9px] font-medium not-md:hidden">
                         └
                       </span>
-                      <p className="text-foreground/50 text-sm not-md:text-xs">
+                      <p className="text-foreground/50 text-sm">
                         {entry.location}
                       </p>
                     </div>
 
-                    <p className="text-foreground/50 mb-3 text-xs">
+                    <p className="text-foreground/50 mb-3 text-sm">
                       {entry.role}
                     </p>
                   </div>
@@ -224,7 +224,7 @@ export function MonoTemplate({
                     entry.url && "group",
                   )}
                 >
-                  <span className="text-foreground/50 mt-0.5 text-xs">
+                  <span className="text-foreground/50 mt-1 text-sm">
                     {formatYear(entry.year.toString())}
                   </span>
 
@@ -238,7 +238,7 @@ export function MonoTemplate({
                       {entry.title}
                     </h3>
                     {entry.subtitle && (
-                      <p className="text-foreground/50 mb-3 text-xs">
+                      <p className="text-foreground/50 mb-3 text-sm">
                         {entry.subtitle}
                       </p>
                     )}
@@ -278,7 +278,7 @@ export function MonoTemplate({
                   key={`${entry.school}-${entry.range.from}-${entry.range.to}`}
                   className="grid grid-cols-[52px_1fr]"
                 >
-                  <span className="font-heading mt-0.5 text-xs font-medium uppercase italic">
+                  <span className="font-heading mt-1 text-sm font-medium uppercase italic">
                     {formatIntToRoman(index + 1)}.
                   </span>
 
@@ -295,7 +295,7 @@ export function MonoTemplate({
                       </p>
                     </div>
                     {entry.degree && (
-                      <p className="text-foreground/50 text-xs">
+                      <p className="text-foreground/50 text-sm">
                         {entry.degree}
                       </p>
                     )}
@@ -320,7 +320,7 @@ export function MonoTemplate({
                     entry.url && "group",
                   )}
                 >
-                  <span className="text-foreground/50 mt-0.5 text-xs">
+                  <span className="text-foreground/50 mt-1 text-sm">
                     {formatYear(entry.year.toString())}
                   </span>
 
@@ -334,7 +334,7 @@ export function MonoTemplate({
                       {entry.title}
                     </h3>
                     {entry.subtitle && (
-                      <p className="text-foreground/50 mb-3 text-xs">
+                      <p className="text-foreground/50 mb-3 text-sm">
                         {entry.subtitle}
                       </p>
                     )}
@@ -380,7 +380,7 @@ export function MonoTemplate({
                     entry.url && "group",
                   )}
                 >
-                  <span className="text-foreground/50 mt-0.5 text-xs">
+                  <span className="text-foreground/50 mt-1 text-sm">
                     {formatYear(entry.date.toString())}
                   </span>
 
@@ -394,7 +394,7 @@ export function MonoTemplate({
                       {entry.title}
                     </h3>
                     {entry.subtitle && (
-                      <p className="text-foreground/50 mb-3 text-xs">
+                      <p className="text-foreground/50 mb-3 text-sm">
                         {entry.subtitle}
                       </p>
                     )}

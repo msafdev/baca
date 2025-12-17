@@ -38,7 +38,7 @@ export function MonoMenu({ className, sessionState }: MenuProps) {
     <div
       ref={containerRef}
       className={cn(
-        "fixed z-[1000] max-w-[20vw]",
+        "fixed z-1000 max-w-[20vw]",
         "top-12 right-6 md:top-0 md:left-0",
         className,
       )}
@@ -51,7 +51,7 @@ export function MonoMenu({ className, sessionState }: MenuProps) {
         className={cn(
           "fixed top-6 right-6 md:hidden",
           "bg-background/90 backdrop-blur-sm transition",
-          "z-[1100]",
+          "z-1100",
         )}
         aria-expanded={isOpen}
         aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
@@ -62,7 +62,7 @@ export function MonoMenu({ className, sessionState }: MenuProps) {
 
       <div
         className={cn(
-          "fixed inset-0 z-[950] flex flex-col items-center justify-center gap-3 px-6",
+          "fixed inset-0 z-950 flex flex-col items-center justify-center gap-3 px-6",
           "origin-top transition-all duration-200 ease-out md:hidden",
           isOpen
             ? "bg-background/90 pointer-events-auto opacity-100 backdrop-blur-sm"
@@ -107,13 +107,13 @@ export function MonoMenu({ className, sessionState }: MenuProps) {
       <div className="hidden h-svh flex-col gap-y-4 p-8 pr-0 md:flex">
         <Logo />
 
-        <nav className="flex flex-col gap-1">
+        <nav className="flex flex-col gap-2">
           {menuItems.map((item) => (
             <Button
               key={item.key}
               size="sm"
               variant="ghost"
-              className="hover:text-foreground text-muted-foreground h-fit justify-start p-0 hover:bg-transparent"
+              className="hover:text-foreground text-muted-foreground h-fit justify-start p-0 hover:bg-transparent w-fit"
               onClick={() => handleMenuItemClick(item)}
               disabled={item.disabled}
             >
@@ -126,7 +126,7 @@ export function MonoMenu({ className, sessionState }: MenuProps) {
         </nav>
 
         <div className="mt-auto space-y-4">
-          <p className="text-foreground/40 text-xs leading-normal">
+          <p className="text-foreground/40 not-md:text-xs leading-normal">
             © 2025 Linked
           </p>
         </div>

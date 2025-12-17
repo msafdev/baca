@@ -11,8 +11,8 @@ import { Button } from "@/components/ui/button";
 
 export function HomeSection() {
   return (
-    <section className="flex w-full max-w-2xl flex-col items-start gap-y-16">
-      <div className="flex flex-col items-start gap-y-12">
+    <section className="flex w-full max-w-xl flex-col items-start gap-y-8 md:gap-y-16">
+      <div className="flex flex-col items-start gap-y-6 md:gap-y-12 ">
         {/* Badge */}
         <div className="flex items-center gap-3">
           <span className="relative mt-0.5 flex size-1.5 shrink-0">
@@ -26,11 +26,20 @@ export function HomeSection() {
 
         {/* Hero Text */}
         <div className="space-y-4 text-left">
-          <h1 className="font-heading text-xl leading-snug font-semibold tracking-normal sm:text-2xl [&>svg]:inline [&>svg]:size-5">
-            Your beautiful online <PiRssDuotone /> portfolio
+          <h1 className="font-heading text-foreground/60 text-xl leading-snug font-semibold tracking-normal sm:text-2xl [&_svg]:inline [&_svg]:size-5">
+            Your beautiful online{" "}
+            <span className="text-foreground">
+              <PiRssDuotone /> portfolio
+            </span>
             <br />
-            From showcasing <PiFastForwardDuotone /> work to landing clients{" "}
-            <PiCalendarDuotone />
+            From{" "}
+            <span className="text-foreground">
+              showcasing <PiFastForwardDuotone />
+            </span>{" "}
+            work to landing{" "}
+            <span className="text-foreground">
+              clients <PiCalendarDuotone />
+            </span>
           </h1>
           <p className="text-muted-foreground text-sm text-pretty sm:text-base">
             Forget messy links, outdated resumes, or scattered projects. Use{" "}
