@@ -1,5 +1,6 @@
 import { MonoTemplate } from "@/components/portfolio/templates/mono-template";
 import { ReadTemplate } from "@/components/portfolio/templates/read-template";
+import { GalleryTemplate } from "@/components/portfolio/templates/gallery-template";
 
 import {
   DEFAULT_PORTFOLIO_TEMPLATE_ID,
@@ -18,6 +19,7 @@ const TEMPLATE_COMPONENTS: Record<
 > = {
   read: ReadTemplate,
   mono: MonoTemplate,
+  gallery: GalleryTemplate,
 };
 
 const isTemplateId = (value: unknown): value is PortfolioTemplateId => {

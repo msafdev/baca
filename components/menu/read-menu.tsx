@@ -2,10 +2,10 @@
 
 import { PiEqualsBold, PiXBold } from "react-icons/pi";
 
-import { cn } from "@/lib/utils";
+import type { MenuSessionState } from "@/components/menu/controller";
+import { useMenuController } from "@/components/menu/controller";
 
-import type { MenuSessionState } from "./controller";
-import { useMenuController } from "./controller";
+import { cn } from "@/lib/utils";
 
 type MenuProps = {
   className?: string;
@@ -13,13 +13,8 @@ type MenuProps = {
 };
 
 export function ReadMenu({ className, sessionState }: MenuProps) {
-  const {
-    containerRef,
-    menuItems,
-    isOpen,
-    handleToggle,
-    handleMenuItemClick,
-  } = useMenuController(sessionState);
+  const { containerRef, menuItems, isOpen, handleToggle, handleMenuItemClick } =
+    useMenuController(sessionState);
 
   return (
     <div

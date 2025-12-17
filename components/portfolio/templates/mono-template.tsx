@@ -1,4 +1,4 @@
-import { PiArrowUpRightBold, PiRssDuotone } from "react-icons/pi";
+import {  PiRssDuotone } from "react-icons/pi";
 
 import type { ReactNode } from "react";
 
@@ -162,17 +162,19 @@ export function MonoTemplate({
                     entry.url && "group",
                   )}
                 >
-                  <span className="text-foreground/50 text-xs">
+                  <span className="text-foreground/50 mt-0.5 text-xs">
                     {formatYear(entry.range.from)}
                   </span>
 
                   <div className="flex w-full flex-col overflow-x-hidden">
-                    <div className="mb-1 flex items-center gap-3">
-                      <h3 className="text-foreground mono-link group-hover:after:border-foreground text-xs font-medium">
+                    <div className="mb-1 flex gap-x-3 gap-y-1 not-sm:flex-col md:items-center">
+                      <h3 className="text-foreground mono-link group-hover:after:border-foreground text-sm font-medium">
                         {entry.company}
                       </h3>
-                      <span className="mt-0.5 text-[9px] font-medium">└</span>
-                      <p className="text-foreground/50 text-xs">
+                      <span className="mt-0.5 text-[9px] font-medium not-md:hidden">
+                        └
+                      </span>
+                      <p className="text-foreground/50 text-sm not-md:text-xs">
                         {entry.location}
                       </p>
                     </div>
@@ -184,22 +186,22 @@ export function MonoTemplate({
 
                   {hasPortfolioEntries(entry.images) ? (
                     <div className="relative col-span-full">
-                      <div className="no-scrollbar flex flex-nowrap gap-2 overflow-x-auto pr-6 pl-[52px]">
+                      <div className="no-scrollbar flex flex-nowrap gap-3 overflow-x-auto pr-6 pl-[52px]">
                         {entry.images.map((image, index) => (
                           <Image
                             src={image.src}
                             key={`${index}-${image.src}`}
                             alt={image.alt || `${entry.company}-${index + 1}`}
-                            width={192}
-                            height={80}
+                            width={216}
+                            height={96}
                             sizes="192px"
-                            className="max-h-20 w-auto rounded object-cover"
+                            className="max-h-24 w-auto rounded object-cover"
                           />
                         ))}
                       </div>
 
-                      <div className="from-background pointer-events-none absolute inset-y-0 right-0 w-12 bg-gradient-to-l to-transparent" />
-                      <div className="from-background pointer-events-none absolute inset-y-0 left-0 w-[52px] bg-gradient-to-r to-transparent" />
+                      <div className="from-background pointer-events-none absolute inset-y-0 right-0 w-12 bg-linear-to-l to-transparent" />
+                      <div className="from-background pointer-events-none absolute inset-y-0 left-0 w-[52px] bg-linear-to-r to-transparent" />
                     </div>
                   ) : null}
                 </Link>
@@ -222,14 +224,14 @@ export function MonoTemplate({
                     entry.url && "group",
                   )}
                 >
-                  <span className="text-foreground/50 text-xs">
+                  <span className="text-foreground/50 mt-0.5 text-xs">
                     {formatYear(entry.year.toString())}
                   </span>
 
                   <div className="flex w-full flex-col overflow-x-hidden">
                     <h3
                       className={cn(
-                        "text-foreground mono-link group-hover:after:border-foreground w-fit text-xs font-medium",
+                        "text-foreground mono-link group-hover:after:border-foreground w-fit text-sm font-medium",
                         entry.subtitle ? "mb-1" : "mb-3",
                       )}
                     >
@@ -244,7 +246,7 @@ export function MonoTemplate({
 
                   {hasPortfolioEntries(entry.images) ? (
                     <div className="relative col-span-full">
-                      <div className="no-scrollbar flex flex-nowrap gap-2 overflow-x-auto pr-6 pl-[52px]">
+                      <div className="no-scrollbar flex flex-nowrap gap-3 overflow-x-auto pr-6 pl-[52px]">
                         {entry.images.map((image, index) => (
                           <Image
                             src={image.src}
@@ -253,13 +255,13 @@ export function MonoTemplate({
                             width={192}
                             height={80}
                             sizes="192px"
-                            className="max-h-20 w-auto rounded object-cover"
+                            className="max-h-24 w-auto rounded object-cover"
                           />
                         ))}
                       </div>
 
-                      <div className="from-background pointer-events-none absolute inset-y-0 right-0 w-12 bg-gradient-to-l to-transparent" />
-                      <div className="from-background pointer-events-none absolute inset-y-0 left-0 w-[52px] bg-gradient-to-r to-transparent" />
+                      <div className="from-background pointer-events-none absolute inset-y-0 right-0 w-12 bg-linear-to-l to-transparent" />
+                      <div className="from-background pointer-events-none absolute inset-y-0 left-0 w-[52px] bg-linear-to-r to-transparent" />
                     </div>
                   ) : null}
                 </Link>
@@ -276,17 +278,17 @@ export function MonoTemplate({
                   key={`${entry.school}-${entry.range.from}-${entry.range.to}`}
                   className="grid grid-cols-[52px_1fr]"
                 >
-                  <span className="font-heading text-xs font-medium uppercase italic">
+                  <span className="font-heading mt-0.5 text-xs font-medium uppercase italic">
                     {formatIntToRoman(index + 1)}.
                   </span>
 
                   <div className="flex w-full flex-col overflow-x-hidden">
                     <div className="mb-1 flex flex-wrap items-center gap-3">
-                      <h3 className="text-foreground text-xs font-medium text-nowrap">
+                      <h3 className="text-foreground text-sm font-medium text-nowrap">
                         {entry.school}
                       </h3>
-                      <span className="text-[9px] font-medium">@</span>
-                      <p className="text-foreground/50 text-xs">
+                      <span className="text-[11px] font-medium">@</span>
+                      <p className="text-foreground/50 text-sm">
                         {entry.range.to
                           ? formatYear(entry.range.to)
                           : "Present"}
@@ -318,14 +320,14 @@ export function MonoTemplate({
                     entry.url && "group",
                   )}
                 >
-                  <span className="text-foreground/50 text-xs">
+                  <span className="text-foreground/50 mt-0.5 text-xs">
                     {formatYear(entry.year.toString())}
                   </span>
 
                   <div className="flex w-full flex-col overflow-x-hidden">
                     <h3
                       className={cn(
-                        "text-foreground mono-link group-hover:after:border-foreground text-xs font-medium",
+                        "text-foreground mono-link group-hover:after:border-foreground text-sm font-medium",
                         entry.subtitle ? "mb-1" : "mb-3",
                       )}
                     >
@@ -340,7 +342,7 @@ export function MonoTemplate({
 
                   {hasPortfolioEntries(entry.images) ? (
                     <div className="relative col-span-full">
-                      <div className="no-scrollbar flex flex-nowrap gap-2 overflow-x-auto pr-6 pl-[52px]">
+                      <div className="no-scrollbar flex flex-nowrap gap-3 overflow-x-auto pr-6 pl-[52px]">
                         {entry.images.map((image, index) => (
                           <Image
                             src={image.src}
@@ -349,13 +351,13 @@ export function MonoTemplate({
                             width={192}
                             height={80}
                             sizes="192px"
-                            className="max-h-20 w-auto rounded object-cover"
+                            className="max-h-24 w-auto rounded object-cover"
                           />
                         ))}
                       </div>
 
-                      <div className="from-background pointer-events-none absolute inset-y-0 right-0 w-12 bg-gradient-to-l to-transparent" />
-                      <div className="from-background pointer-events-none absolute inset-y-0 left-0 w-[52px] bg-gradient-to-r to-transparent" />
+                      <div className="from-background pointer-events-none absolute inset-y-0 right-0 w-12 bg-linear-to-l to-transparent" />
+                      <div className="from-background pointer-events-none absolute inset-y-0 left-0 w-[52px] bg-linear-to-r to-transparent" />
                     </div>
                   ) : null}
                 </Link>
@@ -378,14 +380,14 @@ export function MonoTemplate({
                     entry.url && "group",
                   )}
                 >
-                  <span className="text-foreground/50 text-xs">
+                  <span className="text-foreground/50 mt-0.5 text-xs">
                     {formatYear(entry.date.toString())}
                   </span>
 
                   <div className="flex w-full flex-col overflow-x-hidden">
                     <h3
                       className={cn(
-                        "text-foreground mono-link group-hover:after:border-foreground text-xs font-medium",
+                        "text-foreground mono-link group-hover:after:border-foreground text-sm font-medium",
                         entry.subtitle ? "mb-1" : "mb-3",
                       )}
                     >
@@ -400,7 +402,7 @@ export function MonoTemplate({
 
                   {hasPortfolioEntries(entry.images) ? (
                     <div className="relative col-span-full">
-                      <div className="no-scrollbar flex flex-nowrap gap-2 overflow-x-auto pr-6 pl-[52px]">
+                      <div className="no-scrollbar flex flex-nowrap gap-3 overflow-x-auto pr-6 pl-[52px]">
                         {entry.images.map((image, index) => (
                           <Image
                             src={image.src}
@@ -409,13 +411,13 @@ export function MonoTemplate({
                             width={192}
                             height={80}
                             sizes="192px"
-                            className="max-h-20 w-auto rounded object-cover"
+                            className="max-h-24 w-auto rounded object-cover"
                           />
                         ))}
                       </div>
 
-                      <div className="from-background pointer-events-none absolute inset-y-0 right-0 w-12 bg-gradient-to-l to-transparent" />
-                      <div className="from-background pointer-events-none absolute inset-y-0 left-0 w-[52px] bg-gradient-to-r to-transparent" />
+                      <div className="from-background pointer-events-none absolute inset-y-0 right-0 w-12 bg-linear-to-l to-transparent" />
+                      <div className="from-background pointer-events-none absolute inset-y-0 left-0 w-[52px] bg-linear-to-r to-transparent" />
                     </div>
                   ) : null}
                 </Link>

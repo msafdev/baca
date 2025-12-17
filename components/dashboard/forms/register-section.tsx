@@ -331,7 +331,7 @@ export function RegisterSection() {
           className="object-contain"
           quality={100}
         />
-        <div className="from-background/60 to-background/10 pointer-events-none absolute inset-0 bg-gradient-to-r" />
+        <div className="from-background/60 to-background/10 pointer-events-none absolute inset-0 bg-linear-to-r" />
       </section>
     </main>
   );

@@ -7,6 +7,7 @@ import type { ZodTypeAny } from "zod";
 import { createContext, useContext, useEffect, useMemo, useRef } from "react";
 
 import { useMutation } from "@tanstack/react-query";
+import { useRouter } from "next/navigation";
 
 import { Button } from "@/components/ui/button";
 
@@ -61,6 +62,7 @@ export function SectionForm<K extends DashboardState>({
   const schema = sectionSchemas[stateKey] as ZodTypeAny | undefined;
   const supabase = useMemo(() => createSupabaseBrowserClient(), []);
   const sectionLabel = stateKey.charAt(0).toUpperCase() + stateKey.slice(1);
+  const router = useRouter();
 
   useEffect(() => {
     if (!userId) {
@@ -72,19 +74,20 @@ export function SectionForm<K extends DashboardState>({
   const saveSectionMutation = useMutation<void, unknown, MutationPayload<K>>({
     mutationKey: ["dashboard", "section", "save", userId, stateKey],
     mutationFn: async ({ values, allSections }: MutationPayload<K>) => {
-      if (stateKey === "settings") {
+      if (stateKey === "settings" || stateKey === "layout") {
         const settingsValues = values as SectionInitialValuesMap["settings"];
         const domain =
           typeof settingsValues.domain === "string"
             ? settingsValues.domain.trim().toLowerCase()
             : "";
+        const sectionKeyToPersist: DashboardState = "settings";
 
         const { error: upsertContentError } = await supabase
           .from("content")
           .upsert(
             {
               account_id: userId,
-              section: stateKey,
+              section: sectionKeyToPersist,
               data: settingsValues,
             },
             { onConflict: "account_id,section" },
@@ -145,6 +148,10 @@ export function SectionForm<K extends DashboardState>({
     },
     onSuccess: () => {
       toast.success(`${sectionLabel} saved`);
+
+      if (stateKey === "layout" || stateKey === "settings") {
+        router.refresh();
+      }
     },
   });
 

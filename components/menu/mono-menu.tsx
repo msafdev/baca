@@ -4,12 +4,14 @@ import { PiEqualsBold, PiXBold } from "react-icons/pi";
 
 import { useEffect } from "react";
 
-import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+import { Logo } from "@/components/ui/logo";
 
-import { formatIntToRoman } from "../portfolio/templates/helpers";
-import { Button } from "../ui/button";
-import type { MenuSessionState } from "./controller";
-import { useMenuController } from "./controller";
+import type { MenuSessionState } from "@/components/menu/controller";
+import { useMenuController } from "@/components/menu/controller";
+import { formatIntToRoman } from "@/components/portfolio/templates/helpers";
+
+import { cn } from "@/lib/utils";
 
 type MenuProps = {
   className?: string;
@@ -68,15 +70,13 @@ export function MonoMenu({ className, sessionState }: MenuProps) {
         )}
         aria-hidden={!isOpen}
       >
-        <p
+        <Logo
           className={cn(
-            "font-heading absolute top-6 left-6 text-xl font-bold italic",
+            "absolute top-6 left-6",
             "transition-all duration-300 ease-out",
             isOpen ? "translate-y-0 opacity-100" : "-translate-y-2 opacity-0",
           )}
-        >
-          L
-        </p>
+        />
 
         {menuItems.map((item, idx) => (
           <Button
@@ -105,7 +105,7 @@ export function MonoMenu({ className, sessionState }: MenuProps) {
       </div>
 
       <div className="hidden h-svh flex-col gap-y-4 p-8 pr-0 md:flex">
-        <p className="font-heading text-xl font-bold italic">L</p>
+        <Logo />
 
         <nav className="flex flex-col gap-1">
           {menuItems.map((item) => (

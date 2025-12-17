@@ -44,7 +44,7 @@ export function Sidebar({ navItems }: SidebarProps) {
   );
 
   return (
-    <aside className="sticky top-0 hidden max-h-svh items-center border-r-2 border-dashed md:flex w-xs">
+    <aside className="sticky top-0 hidden max-h-svh w-xs items-center border-r-2 border-dashed md:flex">
       <nav className="flex flex-1 flex-col gap-4 overflow-y-auto px-6 py-4">
         {groupedSections.map(({ segment, label, items }) => (
           <div key={segment}>
@@ -65,7 +65,7 @@ export function Sidebar({ navItems }: SidebarProps) {
                       href={href}
                       aria-current={isActive ? "page" : undefined}
                       className={cn(
-                        "group relative flex min-w-40 items-center rounded px-2 py-2 transition-colors",
+                        "group focus-visible:ring-ring/50 relative flex min-w-40 items-center rounded px-2 py-2 transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none",
                         isActive ? "text-foreground" : "text-muted-foreground",
                       )}
                       onMouseEnter={() => setHoveredKey(key)}

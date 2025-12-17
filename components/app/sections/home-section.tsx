@@ -1,3 +1,9 @@
+import {
+  PiCalendarDuotone,
+  PiFastForwardDuotone,
+  PiRssDuotone,
+} from "react-icons/pi";
+
 import Image from "next/image";
 import Link from "next/link";
 
@@ -5,33 +11,28 @@ import { Button } from "@/components/ui/button";
 
 export function HomeSection() {
   return (
-    <section className="w-full max-w-2xl space-y-16">
-      <div className="space-y-12">
+    <section className="flex w-full max-w-2xl flex-col items-start gap-y-16">
+      <div className="flex flex-col items-start gap-y-12">
         {/* Badge */}
-        <div className="border-border/50 bg-card inline-flex items-center gap-2 rounded-full border px-4 py-2 shadow-xs transition-shadow hover:shadow-sm">
-          <div className="flex items-center gap-2">
-            <span className="relative flex size-2 shrink-0">
-              <span className="absolute inline-flex h-full w-full animate-pulse rounded-full bg-emerald-400"></span>
-              <span className="relative inline-flex size-2 shrink-0 rounded-full bg-emerald-500"></span>
-            </span>
-            <span className="text-xs font-medium text-emerald-600 dark:text-emerald-400">
-              Live
-            </span>
-          </div>
-          <div className="bg-border/30 h-4 w-px" />
-          <span className="text-card-foreground/80 text-xs font-medium">
-            Beta release
+        <div className="flex items-center gap-3">
+          <span className="relative mt-0.5 flex size-1.5 shrink-0">
+            <span className="absolute inline-flex h-full w-full animate-pulse rounded-full bg-emerald-400"></span>
+            <span className="relative inline-flex size-1.5 shrink-0 rounded-full bg-emerald-500"></span>
+          </span>
+          <span className="text-xs font-medium text-emerald-600 dark:text-emerald-400">
+            Live now
           </span>
         </div>
 
         {/* Hero Text */}
-        <div className="space-y-4">
-          <h1 className="font-heading text-2xl font-semibold tracking-tight sm:text-3xl">
-            Your beautiful online portfolio.
+        <div className="space-y-4 text-left">
+          <h1 className="font-heading text-xl leading-snug font-semibold tracking-normal sm:text-2xl [&>svg]:inline [&>svg]:size-5">
+            Your beautiful online <PiRssDuotone /> portfolio
             <br />
-            From showcasing work to landing clients
+            From showcasing <PiFastForwardDuotone /> work to landing clients{" "}
+            <PiCalendarDuotone />
           </h1>
-          <p className="text-muted-foreground text-center text-sm text-pretty sm:text-base">
+          <p className="text-muted-foreground text-sm text-pretty sm:text-base">
             Forget messy links, outdated resumes, or scattered projects. Use{" "}
             <span className="text-foreground font-medium">Linked</span> to
             create a sleek personal page, highlight your best work, share
@@ -43,8 +44,9 @@ export function HomeSection() {
       {/* Call to Action */}
       <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
         <Button
+          size="sm"
           asChild
-          className="h-fit rounded-full border-t-2 border-zinc-600 px-5 py-2.5 shadow-xs"
+          className="border-t-px h-fit border-zinc-600 px-3 py-1.5 shadow-xs"
         >
           <Link href="/auth/login">Join Linked</Link>
         </Button>

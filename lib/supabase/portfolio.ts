@@ -4,6 +4,7 @@ import type {
   ContactEntry,
   EducationEntry,
   ExternalLink,
+  GalleryEntry,
   Portfolio,
   SideProjectEntry,
   SpeakingEntry,
@@ -34,6 +35,7 @@ const SECTIONS = [
   "education",
   "contact",
   "settings",
+  "gallery",
 ] as const;
 
 const createSectionMap = (rows: SectionRow[]): SectionMap => {
@@ -69,6 +71,8 @@ const mapReadCv = (
     (sectionMap.speaking as { speaking?: Portfolio["speaking"] }) ?? {};
   const projectsData =
     (sectionMap.projects as { projects?: Portfolio["sideProjects"] }) ?? {};
+  const galleryData =
+    (sectionMap.gallery as { gallery?: Portfolio["gallery"] }) ?? {};
   const educationData =
     (sectionMap.education as { education?: Portfolio["education"] }) ?? {};
   const contactData =
@@ -190,6 +194,7 @@ const mapReadCv = (
     sideProjects: safeArray<SideProjectEntry>(projectsData.projects),
     education: safeArray<EducationEntry>(educationData.education),
     contact: safeArray<ContactEntry>(contactData.contact),
+    gallery: safeArray<GalleryEntry>(galleryData.gallery),
     settings: {
       domain: rawDomain ? rawDomain.toLowerCase() : "",
       billingStatus:

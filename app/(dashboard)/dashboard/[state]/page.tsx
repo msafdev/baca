@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
-import Image from "next/image";
 import { notFound, redirect } from "next/navigation";
+
+import { Logo } from "@/components/ui/logo";
 
 import { SectionForm } from "@/components/dashboard/forms/section-form";
 
@@ -100,42 +101,15 @@ export default async function Page({ params }: DashboardStatePageProps) {
     createSectionInitialValues(userData);
   const initialValues = sectionInitialValues[section.key];
 
-  const avatarSource = Array.isArray(userData.profile.avatar)
-    ? userData.profile.avatar[0]
-    : userData.profile.avatar
-      ? userData.profile.avatar
-      : null;
-
-  const avatarSrc =
-    avatarSource?.src && avatarSource.src.trim().length > 0
-      ? avatarSource.src
-      : "/images/placeholder.webp";
-  const avatarAlt =
-    avatarSource?.alt && avatarSource.alt.trim().length > 0
-      ? avatarSource.alt
-      : `${userData.profile.name} avatar`;
-
   return (
-    <div className="mx-auto flex min-h-full w-full max-w-xl flex-col px-4 py-8 sm:px-6 lg:max-w-2xl">
-      <header className="mb-6 flex items-center gap-4">
-        <div className="relative size-16 shrink-0 overflow-hidden rounded-full border">
-          <Image
-            fill
-            src={avatarSrc}
-            alt={avatarAlt}
-            className="rounded-full object-cover p-0.5"
-          />
-        </div>
-        <div className="space-y-1">
-          <h1 className="text-foreground text-xl font-semibold">
-            {userData.profile.name}
-          </h1>
-          {section.description ? (
-            <p className="text-muted-foreground text-xs sm:text-sm">
-              Edit and customize your {section.label.toLowerCase()} settings
-            </p>
-          ) : null}
-        </div>
+    <div className="mx-auto flex min-h-full w-full max-w-xl flex-col justify-center px-4 py-8 sm:px-6 lg:max-w-2xl md:py-12 lg:py-16">
+      <header className="mb-6 space-y-2">
+        <Logo />
+
+        <p className="text-muted-foreground text-xs sm:text-sm">
+          Edit and customize your{" "}
+          <span className="text-foreground">Linked</span> profile.
+        </p>
       </header>
 
       <SectionForm

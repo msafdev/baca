@@ -6,7 +6,9 @@ export type DashboardState =
   | "projects"
   | "education"
   | "contact"
-  | "settings";
+  | "settings"
+  | "gallery"
+  | "layout";
 
 export type DashboardSegment = "cv" | "account";
 
@@ -76,6 +78,20 @@ export const DASHBOARD_SECTIONS: DashboardSection[] = [
     description: "Account preferences, billing, and domain controls.",
     icon: "settings",
     segment: "account",
+  },
+  {
+    key: "layout",
+    label: "Layout",
+    description: "Choose and manage your public portfolio layout.",
+    icon: "layout",
+    segment: "account",
+  },
+  {
+    key: "gallery",
+    label: "Gallery",
+    description: "Curate visual highlights for the gallery layout.",
+    icon: "gallery",
+    segment: "cv",
   },
 ];
 

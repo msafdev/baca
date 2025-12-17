@@ -167,7 +167,7 @@ export function ReadTemplate({
 
                       {hasPortfolioEntries(role.images) && (
                         <div className="relative col-span-full not-md:px-6">
-                          <div className="no-scrollbar flex flex-nowrap gap-2 overflow-x-auto pr-5 md:pl-[96px]">
+                          <div className="no-scrollbar flex flex-nowrap gap-2 overflow-x-auto pr-5 md:pl-24">
                             {role.images.map((image, index) => (
                               <Image
                                 key={`${index}-${image.src}`}
@@ -182,8 +182,8 @@ export function ReadTemplate({
                               />
                             ))}
                           </div>
-                          <div className="from-background pointer-events-none absolute inset-y-0 right-0 w-6 bg-gradient-to-l to-transparent md:w-12" />
-                          <div className="from-background pointer-events-none absolute inset-y-0 left-0 w-6 bg-gradient-to-r to-transparent md:w-[96px]" />
+                          <div className="from-background pointer-events-none absolute inset-y-0 right-0 w-6 bg-linear-to-l to-transparent md:w-12" />
+                          <div className="from-background pointer-events-none absolute inset-y-0 left-0 w-6 bg-linear-to-r to-transparent md:w-24" />
                         </div>
                       )}
                     </article>
@@ -234,7 +234,7 @@ export function ReadTemplate({
 
                       {hasPortfolioEntries(piece.images) && (
                         <div className="relative col-span-full not-md:px-6">
-                          <div className="no-scrollbar flex flex-nowrap gap-2 overflow-x-auto pr-5 md:pl-[96px]">
+                          <div className="no-scrollbar flex flex-nowrap gap-2 overflow-x-auto pr-5 md:pl-24">
                             {piece.images.map((image, index) => (
                               <Image
                                 key={`${index}-${image.src}`}
@@ -250,8 +250,8 @@ export function ReadTemplate({
                               />
                             ))}
                           </div>
-                          <div className="from-background pointer-events-none absolute inset-y-0 right-0 w-6 bg-gradient-to-l to-transparent md:w-12" />
-                          <div className="from-background pointer-events-none absolute inset-y-0 left-0 w-6 bg-gradient-to-r to-transparent md:w-[96px]" />
+                          <div className="from-background pointer-events-none absolute inset-y-0 right-0 w-6 bg-linear-to-l to-transparent md:w-12" />
+                          <div className="from-background pointer-events-none absolute inset-y-0 left-0 w-6 bg-linear-to-r to-transparent md:w-24" />
                         </div>
                       )}
                     </article>
@@ -307,7 +307,7 @@ export function ReadTemplate({
 
                       {hasPortfolioEntries(talk.images) && (
                         <div className="relative col-span-full not-md:px-6">
-                          <div className="no-scrollbar flex flex-nowrap gap-2 overflow-x-auto pr-5 md:pl-[96px]">
+                          <div className="no-scrollbar flex flex-nowrap gap-2 overflow-x-auto pr-5 md:pl-24">
                             {talk.images.map((image, index) => (
                               <Image
                                 key={`${index}-${image.src}`}
@@ -323,8 +323,8 @@ export function ReadTemplate({
                               />
                             ))}
                           </div>
-                          <div className="from-background pointer-events-none absolute inset-y-0 right-0 w-6 bg-gradient-to-l to-transparent md:w-12" />
-                          <div className="from-background pointer-events-none absolute inset-y-0 left-0 w-6 bg-gradient-to-r to-transparent md:w-[96px]" />
+                          <div className="from-background pointer-events-none absolute inset-y-0 right-0 w-6 bg-linear-to-l to-transparent md:w-12" />
+                          <div className="from-background pointer-events-none absolute inset-y-0 left-0 w-6 bg-linear-to-r to-transparent md:w-24" />
                         </div>
                       )}
                     </article>
@@ -375,7 +375,7 @@ export function ReadTemplate({
 
                       {hasPortfolioEntries(project.images) && (
                         <div className="relative col-span-full not-md:px-6">
-                          <div className="no-scrollbar flex flex-nowrap gap-2 overflow-x-auto pr-5 md:pl-[96px]">
+                          <div className="no-scrollbar flex flex-nowrap gap-2 overflow-x-auto pr-5 md:pl-24">
                             {project.images.map((image, index) => (
                               <Image
                                 key={`${index}-${image.src}`}
@@ -391,8 +391,8 @@ export function ReadTemplate({
                               />
                             ))}
                           </div>
-                          <div className="from-background pointer-events-none absolute inset-y-0 right-0 w-6 bg-gradient-to-l to-transparent md:w-12" />
-                          <div className="from-background pointer-events-none absolute inset-y-0 left-0 w-6 bg-gradient-to-r to-transparent md:w-[96px]" />
+                          <div className="from-background pointer-events-none absolute inset-y-0 right-0 w-6 bg-linear-to-l to-transparent md:w-12" />
+                          <div className="from-background pointer-events-none absolute inset-y-0 left-0 w-6 bg-linear-to-r to-transparent md:w-24" />
                         </div>
                       )}
                     </article>

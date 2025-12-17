@@ -166,6 +166,25 @@ export const contactSchema = z.object({
 
 export type ContactFormValues = z.infer<typeof contactSchema>;
 
+const galleryEntrySchema = z.object({
+  title: optionalStringSchema,
+  subtitle: optionalStringSchema,
+  url: optionalUrlSchema,
+  images: z
+    .array(imageSchema)
+    .min(1, "Image is required")
+    .max(1)
+    .default([]),
+});
+
+export type GalleryEntryFormValues = z.infer<typeof galleryEntrySchema>;
+
+export const gallerySchema = z.object({
+  gallery: z.array(galleryEntrySchema).min(1, "Add at least one entry"),
+});
+
+export type GalleryFormValues = z.infer<typeof gallerySchema>;
+
 const domainRegex = /^[a-zA-Z0-9]+$/;
 
 const settingsSchema = z.object({
@@ -191,6 +210,8 @@ export const sectionSchemas: Record<DashboardState, z.ZodTypeAny> = {
   education: educationSchema,
   contact: contactSchema,
   settings: settingsSchema,
+  gallery: gallerySchema,
+  layout: settingsSchema,
 };
 
 export type SectionFormValuesMap = {
@@ -202,6 +223,8 @@ export type SectionFormValuesMap = {
   education: EducationFormValues;
   contact: ContactFormValues;
   settings: SettingsFormValues;
+  gallery: GalleryFormValues;
+  layout: SettingsFormValues;
 };
 
 function normalizeAvatarSource(avatar: Portfolio["profile"]["avatar"]): {
@@ -342,6 +365,20 @@ export function createContactInitialValues(data: Portfolio): ContactFormValues {
   };
 }
 
+export function createGalleryInitialValues(
+  data: Portfolio,
+): GalleryFormValues {
+  return {
+    gallery:
+      data.gallery?.map((entry) => ({
+        title: entry.title ?? "",
+        subtitle: entry.subtitle ?? "",
+        url: entry.url ?? "",
+        images: mapImages(entry.images).slice(0, 1),
+      })) ?? [],
+  };
+}
+
 const sanitizeDomainValue = (value?: string | null): string => {
   if (!value) {
     return "";
@@ -381,6 +418,8 @@ export function createSectionInitialValues(data: Portfolio): SectionFormValuesMa
     education: createEducationInitialValues(data),
     contact: createContactInitialValues(data),
     settings: createSettingsInitialValues(data),
+    gallery: createGalleryInitialValues(data),
+    layout: createSettingsInitialValues(data),
   };
 }
 
@@ -400,6 +439,7 @@ const EMPTY_READ_CV: Portfolio = {
   sideProjects: [],
   education: [],
   contact: [],
+  gallery: [],
   settings: {
     domain: "",
     billingStatus: "trial",
@@ -458,6 +498,12 @@ export const emptyEntryFactories = {
     label: "",
     value: "",
     url: "",
+  }),
+  gallery: (): GalleryEntryFormValues => ({
+    title: "",
+    subtitle: "",
+    url: "",
+    images: [],
   }),
 } satisfies Record<string, () => unknown>;
 

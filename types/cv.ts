@@ -73,6 +73,13 @@ export type ContactEntry = {
   url?: string;
 };
 
+export type GalleryEntry = {
+  title: string;
+  subtitle?: string;
+  url?: string;
+  images?: MediaResource[];
+};
+
 export type BillingStatus = "active" | "trial" | "trialing" | "past_due";
 export type BillingType = "free" | "pro" | "enterprise";
 
@@ -93,5 +100,6 @@ export type Portfolio = {
   sideProjects: SideProjectEntry[];
   education: EducationEntry[];
   contact: ContactEntry[];
+  gallery: GalleryEntry[];
   settings: Settings;
 };

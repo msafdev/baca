@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { AboutSection } from "@/components/app/sections/about-section";
 import { FeaturesSection } from "@/components/app/sections/features-section";
 import { FooterSection } from "@/components/app/sections/footer-section";
 import { HomeSection } from "@/components/app/sections/home-section";
@@ -23,8 +24,9 @@ export const metadata: Metadata = {
 
 export default async function Page() {
   return (
-    <main className="bg-background text-foreground flex min-h-svh flex-col items-center gap-24 px-6 pt-12 pb-12 text-center sm:gap-32 sm:pt-24 md:gap-64 md:pt-32">
+    <main className="text-foreground flex min-h-svh flex-col items-center gap-24 px-6 pt-12 pb-12 text-center sm:gap-32 sm:pt-24 md:gap-64 md:pt-32">
       <HomeSection />
+      <AboutSection />
       <FeaturesSection />
       <FooterSection />
     </main>

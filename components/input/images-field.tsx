@@ -1,8 +1,8 @@
 ﻿"use client";
 
-import { FieldArray, type FormikProps } from "formik";
+import { FieldArray, type FormikProps, getIn } from "formik";
 
-import { PiArrowClockwiseBold, PiPlusBold, PiXBold } from "react-icons/pi";
+import { PiSpinnerBold, PiPlusBold, PiXBold } from "react-icons/pi";
 
 import { useRef, useState } from "react";
 
@@ -154,6 +154,12 @@ export function ImagesField<FormValues>({
 
         const hasReachedLimit = Boolean(limit && images.length >= limit);
 
+        const fieldError = getIn(formik.errors, fieldArrayName);
+        const fieldTouched = getIn(formik.touched, fieldArrayName);
+        const showFieldError =
+          typeof fieldError === "string" &&
+          (formik.submitCount > 0 || Boolean(fieldTouched));
+
         const handleRemoveImage = async (imageIndex: number) => {
           const image = images[imageIndex];
           let deletionFailed = false;
@@ -204,29 +210,29 @@ export function ImagesField<FormValues>({
                     event.currentTarget.value = "";
                   }}
                 />
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="icon"
-                  onClick={() => fileInputRef.current?.click()}
-                  disabled={hasReachedLimit || isUploading}
-                  className="disabled:opacity-50"
-                >
-                  {isUploading ? (
-                    <PiArrowClockwiseBold className="animate-spin" />
-                  ) : (
-                    <PiPlusBold />
-                  )}
-                </Button>
-                {(isUploading || removingIndex !== null) && (
-                  <span className="text-muted-foreground text-xs">
-                    {isUploading ? "Uploading…" : "Removing…"}
-                  </span>
+                {!hasReachedLimit && (
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon"
+                    onClick={() => fileInputRef.current?.click()}
+                    disabled={isUploading}
+                    className="disabled:opacity-50"
+                  >
+                    {isUploading || removingIndex !== null ? (
+                      <PiSpinnerBold className="animate-spin" />
+                    ) : (
+                      <PiPlusBold />
+                    )}
+                  </Button>
                 )}
               </div>
             </div>
             {uploadError ? (
               <p className="text-destructive text-xs">{uploadError}</p>
+            ) : null}
+            {showFieldError ? (
+              <p className="text-destructive text-xs">{fieldError}</p>
             ) : null}
             {images.length !== 0 && (
               <div className="grid grid-cols-2 gap-4 border-b-2 border-dashed pb-6 md:grid-cols-4">
@@ -265,7 +271,7 @@ export function ImagesField<FormValues>({
                       }}
                     >
                       {removingIndex === imageIndex ? (
-                        <PiArrowClockwiseBold className="size-3.5 text-white animate-spin" />
+                        <PiSpinnerBold className="size-3.5 animate-spin text-white" />
                       ) : (
                         <PiXBold className="size-3.5 text-white" />
                       )}

@@ -1,7 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-@custom-variant dark (&:is(.dark *));
+@custom-variant dark (&: is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
@@ -179,4 +179,28 @@
   }
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+@media (max-width: 768px) {
+  .gallery-menu--mobile {
+    transition:
+      opacity 240ms ease-in-out,
+      transform 360ms ease-in-out,
+      max-height 360ms ease-in-out,
+      padding 360ms ease-in-out,
+      margin 360ms ease-in-out,
+      filter 120ms ease-in-out;
+    max-height: 999px;
+  }
+
+  body[data-gallery-view="detail"] .gallery-menu--mobile {
+    opacity: 0;
+    max-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+    filter: blur(2px);
+    overflow: hidden;
+  }
 }

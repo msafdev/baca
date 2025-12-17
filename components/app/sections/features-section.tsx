@@ -62,8 +62,8 @@ export function FeaturesSection() {
   return (
     <section className="w-full max-w-xl space-y-8 text-center">
       <div className="space-y-3">
-        <h2 className="font-heading text-left text-xl font-semibold sm:text-2xl">
-          Your portfolio should be simple, beautiful, and yours.
+        <h2 className="font-heading text-left text-lg font-semibold sm:text-xl">
+          Why choose Linked?
         </h2>
         <p className="text-muted-foreground text-left text-sm sm:text-base">
           Showcase your work in minutes, not hours. Highlight your story, keep
@@ -73,7 +73,7 @@ export function FeaturesSection() {
       </div>
 
       <div className="xs:gap-6 xs:grid-cols-2 grid gap-4">
-        {features.map((feature, index) => (
+        {features.map((feature) => (
           <div
             key={feature.title}
             className="flex items-center gap-4 text-left"

@@ -5,6 +5,8 @@ import type { ReactNode } from "react";
 import { renderSettingsSection } from "@/components/dashboard/forms/sections/account-section";
 import { renderContactSection } from "@/components/dashboard/forms/sections/contact-section";
 import { renderEducationSection } from "@/components/dashboard/forms/sections/education-section";
+import { renderGallerySection } from "@/components/dashboard/forms/sections/gallery-section";
+import { renderLayoutSection } from "@/components/dashboard/forms/sections/layout-section";
 import { renderProfileSection } from "@/components/dashboard/forms/sections/profile-section";
 import { renderProjectsSection } from "@/components/dashboard/forms/sections/project-section";
 import { renderSpeakingSection } from "@/components/dashboard/forms/sections/speaking-section";
@@ -31,4 +33,6 @@ export const sectionRenderers: SectionRenderersMap = {
   education: renderEducationSection,
   contact: renderContactSection,
   settings: renderSettingsSection,
+  gallery: renderGallerySection,
+  layout: renderLayoutSection,
 };

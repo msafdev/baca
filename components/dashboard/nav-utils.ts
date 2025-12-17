@@ -5,6 +5,8 @@ import {
   PiGearSixDuotone,
   PiGraduationCapDuotone,
   PiGridFourDuotone,
+  PiImageDuotone,
+  PiLayoutDuotone,
   PiLightbulbDuotone,
   PiNotebookDuotone,
   PiUserDuotone,
@@ -36,6 +38,8 @@ export const DASHBOARD_ICON_MAP: Record<
   education: PiGraduationCapDuotone,
   contact: PiAddressBookTabsDuotone,
   settings: PiGearSixDuotone,
+  layout: PiLayoutDuotone,
+  gallery: PiImageDuotone,
 };
 
 export function buildDashboardNavItems(

@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
-import { Besley, Geist_Mono, Golos_Text, Hanken_Grotesk } from "next/font/google";
+import {
+  Besley,
+  Geist_Mono,
+  Golos_Text,
+  Hanken_Grotesk,
+} from "next/font/google";
 
 import { Toaster } from "@/components/ui/sonner";
 
