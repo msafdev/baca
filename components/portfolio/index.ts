@@ -17,7 +17,7 @@ const TEMPLATE_COMPONENTS: Record<
   PortfolioTemplateId,
   PortfolioTemplateComponent
 > = {
-  read: ReadTemplate,
+  // read: ReadTemplate,
   mono: MonoTemplate,
   gallery: GalleryTemplate,
 };

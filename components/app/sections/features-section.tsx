@@ -7,6 +7,8 @@ import {
   HiMiniUser,
 } from "react-icons/hi2";
 
+import { AnimationProvider } from "@/components/providers/animation-provider";
+
 const features = [
   {
     title: "Personalized Page",
@@ -60,7 +62,7 @@ const features = [
 
 export function FeaturesSection() {
   return (
-    <section className="w-full max-w-lg space-y-8 text-center">
+    <AnimationProvider className="w-full max-w-lg space-y-8 text-center">
       <div className="space-y-3">
         <h2 className="font-heading text-left text-lg font-semibold sm:text-xl">
           Why choose Linked?
@@ -72,7 +74,10 @@ export function FeaturesSection() {
         </p>
       </div>
 
-      <div className="xs:gap-6 xs:grid-cols-2 grid gap-4">
+      <AnimationProvider
+        variant="blur"
+        className="xs:gap-6 xs:grid-cols-2 grid gap-4"
+      >
         {features.map((feature) => (
           <div
             key={feature.title}
@@ -84,7 +89,7 @@ export function FeaturesSection() {
             </h3>
           </div>
         ))}
-      </div>
-    </section>
+      </AnimationProvider>
+    </AnimationProvider>
   );
 }

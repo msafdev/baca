@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 
 import { AboutSection } from "@/components/app/sections/about-section";
+import { FaqSection } from "@/components/app/sections/faq-section";
 import { FeaturesSection } from "@/components/app/sections/features-section";
 import { FooterSection } from "@/components/app/sections/footer-section";
 import { HomeSection } from "@/components/app/sections/home-section";
+import { PricingSection } from "@/components/app/sections/pricing-section";
 
 import { SITE_DESCRIPTION } from "@/lib/site";
 
@@ -28,6 +30,8 @@ export default async function Page() {
       <HomeSection />
       <AboutSection />
       <FeaturesSection />
+      <PricingSection />
+      <FaqSection />
       <FooterSection />
     </main>
   );

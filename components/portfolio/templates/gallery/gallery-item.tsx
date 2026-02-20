@@ -1,3 +1,5 @@
+import { memo } from "react";
+
 import Image from "next/image";
 
 import type { GalleryEntry } from "@/types/cv";
@@ -7,7 +9,7 @@ type GalleryItemProps = {
   index: number;
 };
 
-export function GalleryItem({ item, index }: GalleryItemProps) {
+function GalleryItemComponent({ item, index }: GalleryItemProps) {
   const primaryImage = Array.isArray(item.images) ? item.images[0] : null;
 
   if (!primaryImage?.src) return null;
@@ -37,3 +39,5 @@ export function GalleryItem({ item, index }: GalleryItemProps) {
     </figure>
   );
 }
+
+export const GalleryItem = memo(GalleryItemComponent);

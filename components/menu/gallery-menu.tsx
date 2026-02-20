@@ -58,13 +58,21 @@ export function GalleryMenu({
   const hasSummary = Boolean(summary && summary.trim().length > 0);
   const hasContact = contactEntries.length > 0;
   const hasWebsite = Boolean(websiteUrl && websiteLabel);
-  const fallbackInitials =
-    profile.name
-      .split(/\s+/)
-      .filter(Boolean)
-      .map((part) => part[0]?.toUpperCase() ?? "")
-      .join("")
-      .slice(0, 2) || "??";
+
+  const fallbackInitials = useMemo(() => {
+    if (profile.initials && profile.initials.trim().length > 0) {
+      return profile.initials;
+    }
+
+    return (
+      profile.name
+        .split(/\s+/)
+        .filter(Boolean)
+        .map((part) => part[0]?.toUpperCase() ?? "")
+        .join("")
+        .slice(0, 2) || "??"
+    );
+  }, [profile.initials, profile.name]);
 
   return (
     <aside

@@ -9,10 +9,12 @@ import Link from "next/link";
 
 import { Button } from "@/components/ui/button";
 
+import { AnimationProvider } from "@/components/providers/animation-provider";
+
 export function HomeSection() {
   return (
-    <section className="flex w-full max-w-xl flex-col items-start gap-y-8 md:gap-y-16">
-      <div className="flex flex-col items-start gap-y-6 md:gap-y-12 ">
+    <AnimationProvider className="flex w-full max-w-xl flex-col items-start gap-y-8 md:gap-y-16">
+      <div className="flex flex-col items-start gap-y-6 md:gap-y-12">
         {/* Badge */}
         <div className="flex items-center gap-3">
           <span className="relative mt-0.5 flex size-1.5 shrink-0">
@@ -51,7 +53,7 @@ export function HomeSection() {
       </div>
 
       {/* Call to Action */}
-      <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
+      <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-center md:justify-start">
         <Button
           size="sm"
           asChild
@@ -69,9 +71,10 @@ export function HomeSection() {
           fill
           sizes="(max-width: 768px) 100vw, 800px"
           className="z-10 rounded object-contain"
+          priority
         />
         <div className="bg-muted absolute -bottom-4 left-0 h-full w-full scale-95 rounded blur md:-bottom-6" />
       </div>
-    </section>
+    </AnimationProvider>
   );
 }

@@ -1,10 +1,15 @@
 import Link from "next/link";
 
+import { AnimationProvider } from "@/components/providers/animation-provider";
+
 import { cn } from "@/lib/utils";
 
 export function FooterSection() {
   return (
-    <footer className="relative flex w-full flex-col px-4 py-12 md:px-8 lg:px-16">
+    <AnimationProvider
+      variant="scale-up"
+      className="relative flex w-full flex-col px-4 py-12 md:px-8 lg:px-16"
+    >
       <div className="mx-auto flex w-full max-w-xl flex-col items-center gap-y-12 duration-500 ease-in-out md:items-baseline">
         <div className="flex w-full flex-col gap-x-8 gap-y-12 md:flex-row md:justify-between">
           <div className="text-foreground flex w-full flex-col items-center md:items-start">
@@ -20,21 +25,24 @@ export function FooterSection() {
               <h2 className="text-foreground text-center font-mono text-sm font-semibold uppercase md:text-left">
                 Website
               </h2>
-              <div className="text-muted-foreground flex flex-col gap-y-2 text-center text-sm md:gap-y-1 md:text-left">
+              <div className="flex flex-col gap-y-2 text-center text-sm md:gap-y-1 md:text-left">
                 <Link
                   href={"/dashboard"}
-                  className="anim hover:text-foreground"
+                  className="text-muted-foreground focus:[&_p]:text-foreground [&_p]:decoration-foreground transition focus:ring-0 focus:outline-none [&_p]:decoration-dashed [&_p]:underline-offset-4 focus:[&_p]:underline"
                 >
-                  Dashboard
+                  <p className="mono-link text-sm">Dashboard</p>
                 </Link>
                 <Link
                   href={"/auth/login"}
-                  className="anim hover:text-foreground"
+                  className="text-muted-foreground focus:[&_p]:text-foreground [&_p]:decoration-foreground transition focus:ring-0 focus:outline-none [&_p]:decoration-dashed [&_p]:underline-offset-4 focus:[&_p]:underline"
                 >
-                  Sign In
+                  <p className="mono-link text-sm">Sign In</p>
                 </Link>
-                <Link href={"/moon"} className="anim hover:text-foreground">
-                  Demo
+                <Link
+                  href={"/moon"}
+                  className="text-muted-foreground focus:[&_p]:text-foreground [&_p]:decoration-foreground transition focus:ring-0 focus:outline-none [&_p]:decoration-dashed [&_p]:underline-offset-4 focus:[&_p]:underline"
+                >
+                  <p className="mono-link text-sm">Demo</p>
                 </Link>
               </div>
             </div>
@@ -45,7 +53,7 @@ export function FooterSection() {
           &copy; 2025 msaf. All rights reserved.
         </p>
       </div>
-    </footer>
+    </AnimationProvider>
   );
 }
 

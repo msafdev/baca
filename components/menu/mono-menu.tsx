@@ -2,7 +2,7 @@
 
 import { PiEqualsBold, PiXBold } from "react-icons/pi";
 
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/ui/logo";
@@ -23,6 +23,8 @@ export function MonoMenu({ className, sessionState }: MenuProps) {
     useMenuController(sessionState);
 
   useEffect(() => {
+    if (typeof document === "undefined") return;
+
     if (!isOpen) {
       document.body.style.overflow = "";
       return;
@@ -33,6 +35,15 @@ export function MonoMenu({ className, sessionState }: MenuProps) {
       document.body.style.overflow = previous;
     };
   }, [isOpen]);
+
+  const mobileMenuItems = useMemo(
+    () =>
+      menuItems.map((item, index) => ({
+        item,
+        romanIndex: formatIntToRoman(index + 1),
+      })),
+    [menuItems],
+  );
 
   return (
     <div
@@ -78,7 +89,7 @@ export function MonoMenu({ className, sessionState }: MenuProps) {
           )}
         />
 
-        {menuItems.map((item, idx) => (
+        {mobileMenuItems.map(({ item, romanIndex }, idx) => (
           <Button
             key={item.key}
             type="button"
@@ -95,7 +106,7 @@ export function MonoMenu({ className, sessionState }: MenuProps) {
             tabIndex={isOpen ? 0 : -1}
           >
             <span className="font-heading text-muted-foreground mr-2 text-xs uppercase italic">
-              {formatIntToRoman(idx + 1)}.
+              {romanIndex}.
             </span>
             <p className="text-foreground text-left font-medium">
               {item.label}
