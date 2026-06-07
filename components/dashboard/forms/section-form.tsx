@@ -6,8 +6,9 @@ import type { ZodTypeAny } from "zod";
 
 import { createContext, useContext, useEffect, useMemo, useRef } from "react";
 
-import { useMutation } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
+
+import { useMutation } from "@tanstack/react-query";
 
 import { Button } from "@/components/ui/button";
 
@@ -147,7 +148,7 @@ export function SectionForm<K extends DashboardState>({
       }
     },
     onSuccess: () => {
-      toast.success(`${sectionLabel} saved`);
+      toast.success(`${sectionLabel} saved successfully`);
 
       if (stateKey === "layout" || stateKey === "settings") {
         router.refresh();

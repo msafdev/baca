@@ -4,9 +4,13 @@ import type { FormikProps } from "formik";
 import { getIn } from "formik";
 import { toast } from "sonner";
 
-import { PiArrowUpRightBold, PiSignOutDuotone } from "react-icons/pi";
+import {
+  PiArrowUpRightBold,
+  PiDownloadDuotone,
+  PiSignOutDuotone,
+} from "react-icons/pi";
 
-import { type ChangeEvent, type ReactNode, useRef } from "react";
+import { type ChangeEvent, type ReactNode, useRef, useState } from "react";
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -73,12 +77,58 @@ export function renderSettingsSection(formik: SettingsFormik): ReactNode {
     },
   });
 
+  const [isExporting, setIsExporting] = useState(false);
   const domainError = getIn(formik.errors, "domain");
   const domainTouched = getIn(formik.touched, "domain");
 
   const showDomainError =
     typeof domainError === "string" &&
     (formik.submitCount > 0 || Boolean(domainTouched));
+
+  const handleExportToPdf = async () => {
+    setIsExporting(true);
+
+    try {
+      const response = await fetch("/api/export-pdf");
+
+      if (!response.ok) {
+        const contentType = response.headers.get("content-type") || "";
+        let message = "Failed to export PDF";
+
+        if (contentType.includes("application/json")) {
+          const body = await response.json();
+          message = typeof body?.message === "string" ? body.message : message;
+        } else {
+          const body = await response.text();
+          message = body || message;
+        }
+
+        throw new Error(message);
+      }
+
+      const blob = await response.blob();
+      const downloadUrl = URL.createObjectURL(blob);
+      const fileName = `linked-${domainValue || "export"}.pdf`;
+      const anchor = document.createElement("a");
+
+      anchor.href = downloadUrl;
+      anchor.download = fileName;
+      document.body.appendChild(anchor);
+      anchor.click();
+      anchor.remove();
+      URL.revokeObjectURL(downloadUrl);
+
+      toast.success("PDF exported successfully");
+    } catch (error) {
+      toast.error(
+        error instanceof Error
+          ? error.message
+          : "Unable to export portfolio PDF.",
+      );
+    } finally {
+      setIsExporting(false);
+    }
+  };
 
   const handleDomainChange = (event: ChangeEvent<HTMLInputElement>) => {
     const raw = event.target.value;
@@ -199,12 +249,34 @@ export function renderSettingsSection(formik: SettingsFormik): ReactNode {
           asChild
           variant="secondary"
           size="sm"
-          className="col-span-full w-fit self-center md:col-span-3 md:ml-auto text-xs"
+          className="col-span-full w-fit self-center text-xs md:col-span-3 md:ml-auto"
         >
           <Link href={liveSiteHref} target="_blank" rel="noopener noreferrer">
             Live site
             <PiArrowUpRightBold className="text-muted-foreground ml-2 size-3" />
           </Link>
+        </Button>
+      </div>
+
+      <div className="header grid grid-cols-8 gap-4 border-t-0">
+        <div className="col-span-full space-y-0.5 md:col-span-5">
+          <h2>Export</h2>
+          <p className="text-muted-foreground font-sans text-sm font-normal">
+            Download your portfolio data as a PDF summary matching your selected
+            template.
+          </p>
+        </div>
+
+        <Button
+          type="button"
+          size="sm"
+          variant="secondary"
+          className="col-span-full w-fit self-center text-xs md:col-span-3 md:ml-auto"
+          onClick={handleExportToPdf}
+          disabled={isExporting}
+        >
+          <span>{isExporting ? "Exporting..." : "Export"}</span>
+          <PiDownloadDuotone className="ml-2 size-3" />
         </Button>
       </div>
 

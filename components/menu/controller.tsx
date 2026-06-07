@@ -63,7 +63,7 @@ export const useMenuController = (sessionState: MenuSessionState) => {
       key: "home",
       icon: <PiHouseDuotone size={16} />,
       label: "Home",
-      ariaLabel: "Go to home",
+      ariaLabel: "Home",
       onClick: () => router.push("/"),
     };
 
@@ -74,7 +74,7 @@ export const useMenuController = (sessionState: MenuSessionState) => {
           key: "settings",
           icon: <PiGearDuotone size={16} />,
           label: "Settings",
-          ariaLabel: "Open settings",
+          ariaLabel: "Settings",
           onClick: () => router.push(`${DASHBOARD_BASE_PATH}/settings`),
         },
         {
@@ -94,7 +94,7 @@ export const useMenuController = (sessionState: MenuSessionState) => {
         key: "login",
         icon: <PiSignInDuotone size={16} />,
         label: "Log in",
-        ariaLabel: "Go to login",
+        ariaLabel: "Login",
         onClick: () => router.push("/auth/login"),
       },
     ];

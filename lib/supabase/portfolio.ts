@@ -63,7 +63,8 @@ const mapReadCv = (
   sectionMap: SectionMap,
   setting: SettingRow | null,
 ): Portfolio => {
-  const profileData = (sectionMap.profile as Partial<Portfolio["profile"]>) ?? {};
+  const profileData =
+    (sectionMap.profile as Partial<Portfolio["profile"]>) ?? {};
   const workData = (sectionMap.work as { work?: Portfolio["work"] }) ?? {};
   const writingData =
     (sectionMap.writing as { writing?: Portfolio["writing"] }) ?? {};

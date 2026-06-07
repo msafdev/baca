@@ -38,7 +38,7 @@ export function renderLayoutSection(formik: LayoutFormik): ReactNode {
           </p>
         </div>
 
-        <div className="space-y-4">
+        <div className="space-y-8">
           <div className="space-y-4">
             <div className="space-y-2">
               <Label htmlFor="layout-template" className="font-medium">
@@ -88,9 +88,16 @@ export function renderLayoutSection(formik: LayoutFormik): ReactNode {
                       {metadata.description}
                     </p>
 
-                    <p className="text-muted-foreground/80 text-[11px]">
-                      {sectionLabels.join(", ")}
-                    </p>
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      {sectionLabels.map((label) => (
+                        <span
+                          key={label}
+                          className="bg-accent text-accent-foreground rounded border-[0.5px] px-1.5 py-px text-[10px]"
+                        >
+                          {label}
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 </button>
               );

@@ -48,10 +48,12 @@
 
   /* ANIMATION */
 
-  --animate-accordion-down: accordion-down 0.3s cubic-bezier(0.3, 0, 0.3, 1) both;
+  --animate-accordion-down: accordion-down 0.3s cubic-bezier(0.3, 0, 0.3, 1)
+    both;
   --animate-accordion-up: accordion-up 0.25s cubic-bezier(0.4, 0, 0.6, 1) both;
   --animate-accordion-fade-in: accordion-fade-in 0.3s ease-out both;
   --animate-accordion-fade-out: accordion-fade-out 0.15s ease-in both;
+  --animate-linked-marquee: linked-marquee 48s linear infinite;
 
   @keyframes accordion-down {
     from {
@@ -89,6 +91,15 @@
     to {
       opacity: 0;
       transform: translateY(-1px);
+    }
+  }
+
+  @keyframes linked-marquee {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
     }
   }
 }
@@ -182,6 +193,18 @@
   }
 
   .template-mono-font {
+    --font-sans: var(--font-alt-sans);
+    --font-mono: var(--font-geist-mono);
+    font-family:
+      var(--font-alt-sans),
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      sans-serif;
+  }
+
+  .template-tree-font {
     --font-sans: var(--font-alt-sans);
     --font-mono: var(--font-geist-mono);
     font-family:

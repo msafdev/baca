@@ -23,7 +23,9 @@ type ProfileBasics = {
   summary: string;
 };
 
-export const getProfileBasics = (profile: Portfolio["profile"]): ProfileBasics => {
+export const getProfileBasics = (
+  profile: Portfolio["profile"],
+): ProfileBasics => {
   const country =
     COUNTRIES.find((candidate) => candidate.value === profile.location) ?? null;
   const location = country?.label ?? profile.location ?? null;
@@ -94,6 +96,5 @@ export const formatIntToRoman = (num: number): string => {
   return result;
 };
 
-export const hasPortfolioEntries = <T>(
-  entries?: T[] | null,
-): entries is T[] => Array.isArray(entries) && entries.length > 0;
+export const hasPortfolioEntries = <T>(entries?: T[] | null): entries is T[] =>
+  Array.isArray(entries) && entries.length > 0;

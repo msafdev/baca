@@ -124,7 +124,7 @@ export function MonoMenu({ className, sessionState }: MenuProps) {
               key={item.key}
               size="sm"
               variant="ghost"
-              className="hover:text-foreground text-muted-foreground h-fit justify-start p-0 hover:bg-transparent w-fit"
+              className="hover:text-foreground text-muted-foreground h-fit w-fit justify-start p-0 hover:bg-transparent"
               onClick={() => handleMenuItemClick(item)}
               disabled={item.disabled}
             >
@@ -135,12 +135,6 @@ export function MonoMenu({ className, sessionState }: MenuProps) {
             </Button>
           ))}
         </nav>
-
-        <div className="mt-auto space-y-4">
-          <p className="text-foreground/40 not-md:text-xs leading-normal">
-            © 2025 Linked
-          </p>
-        </div>
       </div>
     </div>
   );

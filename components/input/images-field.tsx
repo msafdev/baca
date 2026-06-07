@@ -2,7 +2,7 @@
 
 import { FieldArray, type FormikProps, getIn } from "formik";
 
-import { PiSpinnerBold, PiPlusBold, PiXBold } from "react-icons/pi";
+import { PiPlusBold, PiSpinnerBold, PiXBold } from "react-icons/pi";
 
 import { useRef, useState } from "react";
 

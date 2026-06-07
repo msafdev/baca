@@ -7,15 +7,15 @@ import { Menubar } from "@/components/dashboard/menubar";
 import { buildDashboardNavItems } from "@/components/dashboard/nav-utils";
 import { Sidebar } from "@/components/dashboard/sidebar";
 
+import { decodeJwtPayload, isTokenExpired } from "@/lib/auth/token";
 import {
   DASHBOARD_BASE_PATH,
   DASHBOARD_SECTIONS,
   type DashboardSection,
 } from "@/lib/config";
-import { decodeJwtPayload, isTokenExpired } from "@/lib/auth/token";
-import { fetchPortfolioByAccountId } from "@/lib/supabase/portfolio";
-import { SITE_NAME } from "@/lib/site";
 import { PORTFOLIO_TEMPLATE_METADATA } from "@/lib/portfolio/templates-metadata";
+import { SITE_NAME } from "@/lib/site";
+import { fetchPortfolioByAccountId } from "@/lib/supabase/portfolio";
 import {
   DEFAULT_PORTFOLIO_TEMPLATE_ID,
   type PortfolioTemplateId,

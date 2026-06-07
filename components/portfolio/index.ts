@@ -1,6 +1,7 @@
+import { GalleryTemplate } from "@/components/portfolio/templates/gallery-template";
 import { MonoTemplate } from "@/components/portfolio/templates/mono-template";
 import { ReadTemplate } from "@/components/portfolio/templates/read-template";
-import { GalleryTemplate } from "@/components/portfolio/templates/gallery-template";
+import { TreeTemplate } from "@/components/portfolio/templates/tree-template";
 
 import {
   DEFAULT_PORTFOLIO_TEMPLATE_ID,
@@ -17,7 +18,8 @@ const TEMPLATE_COMPONENTS: Record<
   PortfolioTemplateId,
   PortfolioTemplateComponent
 > = {
-  // read: ReadTemplate,
+  read: ReadTemplate,
+  tree: TreeTemplate,
   mono: MonoTemplate,
   gallery: GalleryTemplate,
 };

@@ -37,33 +37,31 @@ export async function GET() {
   const fontData = await fontDataPromise;
 
   return new ImageResponse(
-    (
-      <div
+    <div
+      style={{
+        width: "100%",
+        height: "100%",
+        background: "linear-gradient(135deg, #0f172a, #1f2937)",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+      }}
+    >
+      <span
         style={{
-          width: "100%",
-          height: "100%",
-          background: "linear-gradient(135deg, #0f172a, #1f2937)",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
+          display: "inline-flex",
+          padding: "40px 80px",
+          borderRadius: "999px",
+          backgroundColor: "rgba(15, 23, 42, 0.7)",
+          color: "#f8fafc",
+          fontSize: 128,
+          fontWeight: 600,
+          letterSpacing: "-0.04em",
         }}
       >
-        <span
-          style={{
-            display: "inline-flex",
-            padding: "40px 80px",
-            borderRadius: "999px",
-            backgroundColor: "rgba(15, 23, 42, 0.7)",
-            color: "#f8fafc",
-            fontSize: 128,
-            fontWeight: 600,
-            letterSpacing: "-0.04em",
-          }}
-        >
-          {SITE_NAME}
-        </span>
-      </div>
-    ),
+        {SITE_NAME}
+      </span>
+    </div>,
     {
       ...size,
       fonts: fontData

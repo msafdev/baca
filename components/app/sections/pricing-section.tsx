@@ -18,7 +18,7 @@ export function PricingSection() {
 
         <div className="flex flex-row gap-3">
           <div className="bg-primary h-auto w-0.5 rounded-full" />
-          <p className="text-foreground text-sm text-left">
+          <p className="text-foreground text-left text-sm">
             Compare this to Link-in-bio tools that charge monthly fees. Pay
             once, keep your money, and use it forever.
           </p>

@@ -23,7 +23,7 @@ import {
 
 const TIMELINE_GRID_CLASSES = "grid gap-y-2.5 md:grid-cols-[96px_auto]";
 const TIMELINE_LABEL_CLASSES =
-  "text-muted-foreground font-mono text-[10px] row-start-2 md:row-start-1 md:mt-px not-md:px-6";
+  "text-muted-foreground font-mono text-[10px] row-start-2 md:row-start-1 md:mt-px not-md:px-6 lg:text-[11px]";
 
 type SectionProps = {
   title: string;
@@ -34,7 +34,9 @@ type SectionProps = {
 const Section = ({ title, children, className }: SectionProps) => (
   <section className={cn("w-full", className)}>
     <header className="mb-4 not-md:px-6">
-      <h2 className="text-foreground text-xs font-medium">{title}</h2>
+      <h2 className="text-foreground text-xs font-medium lg:text-sm">
+        {title}
+      </h2>
     </header>
     {children}
   </section>
@@ -64,7 +66,7 @@ export function ReadTemplate({
   const websiteUrl = normalizeExternalUrl(portfolio.profile.website?.url);
 
   return (
-    <main className="template-read-font bg-background text-foreground min-h-svh w-full text-[13px] sm:text-sm">
+    <main className="template-read-font bg-background text-foreground min-h-svh w-full text-[13px] sm:text-sm lg:text-base">
       <div className="mx-auto flex w-full max-w-lg flex-col py-10 md:px-8 md:py-16">
         {menuSessionState && <ReadMenu sessionState={menuSessionState} />}
 
@@ -80,11 +82,11 @@ export function ReadTemplate({
             </Avatar>
             <div className="space-y-3">
               <div>
-                <h1 className="mb-0.5 text-lg font-medium">
+                <h1 className="mb-0.5 text-lg font-medium lg:text-xl">
                   {portfolio.profile.name}
                 </h1>
                 {(portfolio.profile.title || profileLocation) && (
-                  <p className="text-muted-foreground flex flex-wrap items-center gap-x-1 gap-y-1 text-[12px] sm:text-sm">
+                  <p className="text-muted-foreground flex flex-wrap items-center gap-x-1 gap-y-1 text-[12px] sm:text-sm lg:text-base">
                     {portfolio.profile.title && (
                       <span>{portfolio.profile.title}</span>
                     )}
@@ -100,11 +102,11 @@ export function ReadTemplate({
               {portfolio.profile.website?.label && websiteUrl && (
                 <Link
                   href={websiteUrl}
-                  className="bg-muted hover:bg-muted/60 inline-flex w-fit items-center rounded-full px-3 py-1 text-xs"
+                  className="bg-muted hover:bg-muted/60 inline-flex w-fit items-center rounded-full px-3 py-1 text-xs lg:text-sm"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <span className="text-muted-foreground text-xs leading-relaxed">
+                  <span className="text-muted-foreground text-xs leading-relaxed lg:text-sm">
                     {portfolio.profile.website.label}
                   </span>
                 </Link>
@@ -139,7 +141,7 @@ export function ReadTemplate({
                               target="_blank"
                               rel="noopener noreferrer"
                             >
-                              <h3 className="text-[13px] leading-tight font-medium">
+                              <h3 className="text-[13px] leading-tight font-medium lg:text-sm">
                                 {role.role}
                               </h3>
                               <span className="bg-muted text-muted-foreground rounded p-0.5">
@@ -147,20 +149,20 @@ export function ReadTemplate({
                               </span>
                             </Link>
                           ) : (
-                            <h3 className="text-[13px] leading-tight font-medium">
+                            <h3 className="text-[13px] leading-tight font-medium lg:text-sm">
                               {role.role} at {role.company}
                             </h3>
                           )}
                         </div>
                         <div className="flex items-center gap-1">
-                          <span className="text-muted-foreground text-[9px] leading-0">
+                          <span className="text-muted-foreground text-[9px] leading-0 lg:text-[10px]">
                             @
                           </span>
-                          <p className="text-muted-foreground text-xs leading-relaxed">
+                          <p className="text-muted-foreground text-xs leading-relaxed lg:text-sm">
                             {role.company}
                           </p>
                         </div>
-                        <p className="text-muted-foreground text-xs leading-relaxed">
+                        <p className="text-muted-foreground text-xs leading-relaxed lg:text-sm">
                           {role.location}
                         </p>
                       </div>
@@ -212,7 +214,7 @@ export function ReadTemplate({
                               target="_blank"
                               rel="noopener noreferrer"
                             >
-                              <h3 className="text-[13px] leading-tight font-medium">
+                              <h3 className="text-[13px] leading-tight font-medium lg:text-sm">
                                 {piece.title}
                               </h3>
                               <span className="bg-muted text-muted-foreground rounded p-0.5">
@@ -220,13 +222,13 @@ export function ReadTemplate({
                               </span>
                             </Link>
                           ) : (
-                            <h3 className="text-[13px] leading-tight font-medium">
+                            <h3 className="text-[13px] leading-tight font-medium lg:text-sm">
                               {piece.title}
                             </h3>
                           )}
                         </div>
                         {piece.subtitle && (
-                          <p className="text-muted-foreground text-xs leading-relaxed">
+                          <p className="text-muted-foreground text-xs leading-relaxed lg:text-sm">
                             {piece.subtitle}
                           </p>
                         )}
@@ -280,7 +282,7 @@ export function ReadTemplate({
                               target="_blank"
                               rel="noopener noreferrer"
                             >
-                              <h3 className="text-[13px] leading-tight font-medium">
+                              <h3 className="text-[13px] leading-tight font-medium lg:text-sm">
                                 {talk.title}
                               </h3>
                               <span className="bg-muted text-muted-foreground rounded p-0.5">
@@ -288,18 +290,18 @@ export function ReadTemplate({
                               </span>
                             </Link>
                           ) : (
-                            <h3 className="text-[13px] leading-tight font-medium">
+                            <h3 className="text-[13px] leading-tight font-medium lg:text-sm">
                               {talk.title}
                             </h3>
                           )}
                         </div>
                         {talk.subtitle && (
-                          <p className="text-muted-foreground text-xs leading-relaxed">
+                          <p className="text-muted-foreground text-xs leading-relaxed lg:text-sm">
                             {talk.subtitle}
                           </p>
                         )}
                         {talk.location && (
-                          <p className="text-muted-foreground text-xs leading-relaxed">
+                          <p className="text-muted-foreground text-xs leading-relaxed lg:text-sm">
                             {talk.location}
                           </p>
                         )}
@@ -353,7 +355,7 @@ export function ReadTemplate({
                               target="_blank"
                               rel="noopener noreferrer"
                             >
-                              <h3 className="text-[13px] leading-tight font-medium">
+                              <h3 className="text-[13px] leading-tight font-medium lg:text-sm">
                                 {project.title}
                               </h3>
                               <span className="bg-muted text-muted-foreground rounded p-0.5">
@@ -361,13 +363,13 @@ export function ReadTemplate({
                               </span>
                             </Link>
                           ) : (
-                            <h3 className="text-[13px] leading-tight font-medium">
+                            <h3 className="text-[13px] leading-tight font-medium lg:text-sm">
                               {project.title}
                             </h3>
                           )}
                         </div>
                         {project.subtitle && (
-                          <p className="text-muted-foreground text-xs leading-relaxed">
+                          <p className="text-muted-foreground text-xs leading-relaxed lg:text-sm">
                             {project.subtitle}
                           </p>
                         )}
@@ -413,13 +415,13 @@ export function ReadTemplate({
                       </span>
 
                       <div className="space-y-0.5 not-md:px-6">
-                        <h3 className="text-[13px] leading-tight font-medium">
+                        <h3 className="text-[13px] leading-tight font-medium lg:text-sm">
                           {school.degree}
                         </h3>
-                        <p className="text-muted-foreground text-xs leading-relaxed">
+                        <p className="text-muted-foreground text-xs leading-relaxed lg:text-sm">
                           {school.school}
                         </p>
-                        <p className="text-muted-foreground text-xs leading-relaxed">
+                        <p className="text-muted-foreground text-xs leading-relaxed lg:text-sm">
                           {school.location}
                         </p>
                       </div>
@@ -438,12 +440,12 @@ export function ReadTemplate({
                   return (
                     <div
                       key={`${item.label}-${item.value}`}
-                      className="grid gap-y-1 md:grid-cols-[96px_auto]"
+                      className="grid gap-y-1 not-md:px-6 md:grid-cols-[96px_auto]"
                     >
-                      <dt className="text-muted-foreground text-xs leading-relaxed">
+                      <dt className="text-muted-foreground text-xs leading-relaxed lg:text-sm">
                         {item.label}
                       </dt>
-                      <dd className="text-foreground text-[13px] sm:text-sm">
+                      <dd className="text-foreground text-[13px] sm:text-sm lg:text-base">
                         {href ? (
                           <Link
                             href={href}

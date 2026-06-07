@@ -19,6 +19,7 @@ import {
   SITE_TWITTER_HANDLE,
 } from "@/lib/site";
 
+// @ts-ignore: CSS imports are handled by Next.js
 import "./globals.css";
 
 const golosText = Golos_Text({

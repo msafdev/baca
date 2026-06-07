@@ -12,19 +12,32 @@ export const PORTFOLIO_TEMPLATE_METADATA: Record<
   PortfolioTemplateId,
   Omit<PortfolioTemplateMetadata, "id">
 > = {
-  // read: {
-  //   label: "Read",
-  //   description: "Clean timeline layout for structured multi-section profiles.",
-  //   cvSections: [
-  //     "profile",
-  //     "work",
-  //     "writing",
-  //     "speaking",
-  //     "projects",
-  //     "education",
-  //     "contact",
-  //   ],
-  // },
+  read: {
+    label: "Read",
+    description: "Clean timeline layout for structured multi-section profiles.",
+    cvSections: [
+      "profile",
+      "work",
+      "writing",
+      "speaking",
+      "projects",
+      "education",
+      "contact",
+    ],
+  },
+  tree: {
+    label: "Tree",
+    description: "Compact links based layout for quick navigation.",
+    cvSections: [
+      "profile",
+      "work",
+      "writing",
+      "speaking",
+      "projects",
+      "education",
+      "contact",
+    ],
+  },
   mono: {
     label: "Mono",
     description: "Card-driven grid layout with a strong visual hierarchy.",

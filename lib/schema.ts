@@ -170,11 +170,7 @@ const galleryEntrySchema = z.object({
   title: optionalStringSchema,
   subtitle: optionalStringSchema,
   url: optionalUrlSchema,
-  images: z
-    .array(imageSchema)
-    .min(1, "Image is required")
-    .max(1)
-    .default([]),
+  images: z.array(imageSchema).min(1, "Image is required").max(1).default([]),
 });
 
 export type GalleryEntryFormValues = z.infer<typeof galleryEntrySchema>;
@@ -308,7 +304,9 @@ export function createWritingInitialValues(data: Portfolio): WritingFormValues {
   };
 }
 
-export function createSpeakingInitialValues(data: Portfolio): SpeakingFormValues {
+export function createSpeakingInitialValues(
+  data: Portfolio,
+): SpeakingFormValues {
   return {
     speaking:
       data.speaking?.map((entry) => ({
@@ -365,9 +363,7 @@ export function createContactInitialValues(data: Portfolio): ContactFormValues {
   };
 }
 
-export function createGalleryInitialValues(
-  data: Portfolio,
-): GalleryFormValues {
+export function createGalleryInitialValues(data: Portfolio): GalleryFormValues {
   return {
     gallery:
       data.gallery?.map((entry) => ({
@@ -391,7 +387,9 @@ const sanitizeDomainValue = (value?: string | null): string => {
   return sanitized;
 };
 
-export function createSettingsInitialValues(data: Portfolio): SettingsFormValues {
+export function createSettingsInitialValues(
+  data: Portfolio,
+): SettingsFormValues {
   const existingDomain = sanitizeDomainValue(data.settings?.domain);
   const derivedDomain =
     existingDomain ||
@@ -408,7 +406,9 @@ export function createSettingsInitialValues(data: Portfolio): SettingsFormValues
   };
 }
 
-export function createSectionInitialValues(data: Portfolio): SectionFormValuesMap {
+export function createSectionInitialValues(
+  data: Portfolio,
+): SectionFormValuesMap {
   return {
     profile: createProfileInitialValues(data),
     work: createWorkInitialValues(data),

@@ -164,7 +164,7 @@ function WorkEntry({ entryIndex, formik, removeEntry }: WorkEntryProps) {
               name={`work.${entryIndex}.range.from`}
               placeholder="From"
               as="date"
-              className="md:w-[210px] md:col-span-5"
+              className="md:col-span-5 md:w-[210px]"
             />
             <TextField
               formik={formik}
@@ -173,7 +173,7 @@ function WorkEntry({ entryIndex, formik, removeEntry }: WorkEntryProps) {
               placeholder="Present"
               as="date"
               disabled={isPresent}
-              className="md:w-[210px] md:col-span-5"
+              className="md:col-span-5 md:w-[210px]"
             />
             <div className="flex items-center gap-2 lg:col-span-4">
               <Checkbox

@@ -102,7 +102,7 @@ export default async function Page({ params }: DashboardStatePageProps) {
   const initialValues = sectionInitialValues[section.key];
 
   return (
-    <div className="mx-auto flex min-h-full w-full max-w-xl flex-col justify-center px-4 py-8 sm:px-6 lg:max-w-2xl md:py-12 lg:py-16">
+    <div className="mx-auto flex min-h-full w-full max-w-xl flex-col justify-center px-4 py-8 sm:px-6 md:py-12 lg:max-w-2xl lg:py-16">
       <header className="mb-6 space-y-2">
         <Logo />
 

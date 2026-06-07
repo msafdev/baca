@@ -112,7 +112,7 @@ export function GalleryMenu({
             )}
 
             <div className="space-y-0.5">
-              <p className="text-foreground text-sm font-medium">
+              <p className="text-foreground text-sm font-medium md:text-base md:font-semibold">
                 {profile.name}
               </p>
               {profile.title && (
@@ -170,7 +170,7 @@ export function GalleryMenu({
                     <Link
                       key={key}
                       href={href}
-                      className="text-foreground/60 hover:text-foreground [&_p]:decoration-foreground grid w-fit cursor-pointer grid-cols-[32px_1fr] text-left text-xs transition focus:ring-0 focus:outline-none [&_p]:decoration-dashed [&_p]:underline-offset-4 focus:[&_p]:underline"
+                      className="text-foreground/60 hover:text-foreground [&_p]:decoration-foreground grid w-fit cursor-pointer grid-cols-[32px_1fr] text-left text-xs transition focus:ring-0 focus:outline-none md:text-sm [&_p]:decoration-dashed [&_p]:underline-offset-4 focus:[&_p]:underline"
                       target="_blank"
                       rel="noopener noreferrer"
                     >
@@ -207,10 +207,10 @@ export function GalleryMenu({
                 variant="link"
                 size="sm"
                 onClick={() => handleMenuItemClick(item)}
-                className="group [&_p]:decoration-foreground h-fit w-fit px-0 text-left text-xs hover:no-underline focus:ring-0 focus:outline-none [&_p]:decoration-dashed [&_p]:underline-offset-4 focus:[&_p]:underline focus-visible:ring-0"
+                className="group [&_p]:decoration-foreground h-fit w-fit px-0 text-left text-xs hover:no-underline focus:ring-0 focus:outline-none focus-visible:ring-0 md:text-sm [&_p]:decoration-dashed [&_p]:underline-offset-4 focus:[&_p]:underline"
                 disabled={item.disabled}
               >
-                <span className="text-muted-foreground mr-3 text-[9px] font-medium">
+                <span className="text-muted-foreground mr-3 text-[9px] font-medium md:text-xs">
                   └
                 </span>
                 <p className="group-hover:underline">{item.label}</p>
@@ -218,19 +218,6 @@ export function GalleryMenu({
             ))}
           </div>
         )}
-
-        <p className="text-foreground/40 text-xs">
-          Inspired by{" "}
-          <Link
-            href="https://lltg.co"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-foreground decoration-foreground text-left focus:ring-0 focus:outline-none decoration-dashed underline-offset-4 focus:underline"
-          >
-            LLTG.co
-          </Link>
-          <br />© {new Date().getFullYear()} Linked.
-        </p>
       </div>
     </aside>
   );

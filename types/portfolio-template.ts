@@ -1,5 +1,6 @@
 export const PORTFOLIO_TEMPLATE_IDS = [
-  // "read",
+  "read",
+  "tree",
   "mono",
   "gallery",
 ] as const;
